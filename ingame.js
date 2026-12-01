@@ -721,6 +721,24 @@ function windowClose(bot) {
   return { ok: true, wasOpen: true };
 }
 
+async function windowRename(bot, text) {
+  return runExclusive(bot, async () => {
+    const win = bot.currentWindow;
+    if (!win) throw new Error('Es ist kein Fenster mehr offen');
+    if (!/minecraft:(?:chipped_|damaged_)?anvil/.test(String(win.type || ''))) {
+      throw new Error('Dieses Fenster besitzt kein Umbenennen-Feld');
+    }
+    const name = String(text || '').slice(0, 35);
+    if (!name) throw new Error('Name darf nicht leer sein');
+    if (bot.supportFeature && bot.supportFeature('useMCItemName')) {
+      bot._client.writeChannel('MC|ItemName', name);
+    } else {
+      bot._client.write('name_item', { name });
+    }
+    return { ok: true, name };
+  }, 8000);
+}
+
 async function craftItem(bot, itemId, times) {
   return runExclusive(bot, async () => {
     await ensureInventoryWindow(bot);
@@ -750,6 +768,7 @@ module.exports = {
   eatItem,
   windowClick,
   windowClose,
+  windowRename,
   readEnchants,
   craftableList,
   craftItem,

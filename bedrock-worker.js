@@ -89,6 +89,13 @@ if (client) {
   for (const name of ['spawn', 'disconnect', 'kick', 'packet_violation_warning']) {
     client.on(name, (data) => post({ type: 'event', name, data }))
   }
+  client.on('text', (packet) => post({ type: 'event', name: 'text', data: packet }))
+  client.on('packet', (packet) => {
+    const name = packet && (packet.name || packet.packetName)
+    if (name && ['container_open', 'inventory_content', 'inventory_slot', 'container_close'].includes(name)) {
+      post({ type: 'event', name, data: packet.params || packet.data || packet })
+    }
+  })
   client.on('error', (e) => post({ type: 'error', error: errInfo(e) }))
   client.on('close', end)
 

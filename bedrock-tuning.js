@@ -27,7 +27,8 @@ function enableFastInflate () {
 const DEFAULT_KEEP_PACKETS = [
   'network_settings', 'server_to_client_handshake', 'play_status', 'disconnect',
   'resource_packs_info', 'resource_pack_stack', 'start_game',
-  'network_stack_latency', 'packet_violation_warning'
+  'network_stack_latency', 'packet_violation_warning',
+  'text', 'container_open', 'inventory_content', 'inventory_slot', 'container_close'
 ]
 // Ohne diese kommt kein Bot ins Spiel - fehlt einer in den Protokolldaten, bleibt der Filter aus
 const REQUIRED_PACKETS = ['network_settings', 'server_to_client_handshake', 'play_status', 'disconnect', 'resource_packs_info', 'resource_pack_stack', 'start_game']

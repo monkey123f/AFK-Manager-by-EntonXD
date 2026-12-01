@@ -25,6 +25,7 @@ item-icons/
 audit.log
 audit.log.*
 audit-known-ips.json
+payments.json
 
 # Microsoft-/Xbox-Logins, falls sie je im Ordner landen
 nmp-cache/
