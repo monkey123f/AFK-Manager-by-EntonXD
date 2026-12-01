@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "connections": [
+    {
+      "username": "930M",
+      "server": "clashsmp",
+      "everJoined": true,
+      "preferredChatSource": false,
+      "autoChat": [],
+      "notifyElsewhere": false
+    }
+  ]
+}

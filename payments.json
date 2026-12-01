@@ -1,0 +1,79 @@
+[
+  {
+    "timestamp": 1796146038560,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "EntonXD",
+    "amount": 30000,
+    "originalText": "ClashSMP | $30k von EntonXD erhalten.",
+    "hash": "e90939b2f9ea4f6e933dbb4c274ba2a46d8f9ab1"
+  },
+  {
+    "timestamp": 1796146080501,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "Clasher",
+    "amount": 18,
+    "originalText": "[Clasher] losti_ ⚡: um 18:30 1. Türchen , mit spawner spende von pasgrallo. jede/r kann mitmachen , indem er/sie eine 1 in den chat schreibt , , aber erst ab 18:30, sonst für heute disqualifiziert oder so , jede/r, der/die doppelt schreibt ist raus !eibt",
+    "hash": "7efe417182932d25fa5dc4ac904b0f05607c86d7"
+  },
+  {
+    "timestamp": 1796146090348,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "Clasher",
+    "amount": 18,
+    "originalText": "[Clasher] pasgrallo ⚡: [Clasher] losti_ ⚡: um 18:30 1. Türchen , mit spawner spende von pasgrallo. jede/r kann mitmachen , indem er/sie eine 1 in den chat schreibt , , aber erst ab 18:30, sonst für heute disqualifiziert oder so , jede/r, der/die doppelt schreibt ist raus !eibt",
+    "hash": "26223eef3c56a1b06f7748dba2ab70e2f2056d11"
+  },
+  {
+    "timestamp": 1796146141763,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "Clasher",
+    "amount": 18,
+    "originalText": "[Clasher] losti_ ⚡: um 18:30 1. Türchen , mit spawner spende von pasgrallo. jede/r kann mitmachen , indem er/sie eine 1 in den chat schreibt , , aber erst ab 18:30, sonst für heute disqualifiziert oder so , jede/r, der/die doppelt schreibt ist raus !",
+    "hash": "5292a90c167fb276d37ecede330e8c114ecee085"
+  },
+  {
+    "timestamp": 1796146161285,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "Clasher",
+    "amount": 18,
+    "originalText": "[Clasher] losti_ ⚡: um 18:30 1. Türchen , mit spawner spende von pasgrallo. jede/r kann mitmachen , indem er/sie eine 1 in den chat schreibt , , aber erst ab 18:30, sonst für heute disqualifiziert oder so , jede/r, der/die doppelt schreibt ist raus !",
+    "hash": "5292a90c167fb276d37ecede330e8c114ecee085"
+  },
+  {
+    "timestamp": 1796146412354,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "EntonXD",
+    "amount": 20000,
+    "originalText": "ClashSMP | $20k von EntonXD erhalten.",
+    "hash": "2b43054288c1dc85ead48f7dfc5f7fbfd29c3216"
+  },
+  {
+    "timestamp": 1796146413854,
+    "recipientAccount": {
+      "managerName": "930M",
+      "minecraftName": "930M"
+    },
+    "sender": "EntonXD",
+    "amount": 21000,
+    "originalText": "ClashSMP | $21k von EntonXD erhalten.",
+    "hash": "bb23f511b1538cccf033613ad0cf0b61dc84fc54"
+  }
+]

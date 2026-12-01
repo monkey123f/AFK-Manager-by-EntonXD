@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "defaultServer": {
+    "autoChatTemplate": []
+  },
+  "servers": [
+    {
+      "id": "clashsmp",
+      "name": "Clashsmp",
+      "host": "clashsmp.de",
+      "javaPort": 25565,
+      "bedrockPort": null,
+      "autoChatTemplate": []
+    }
+  ]
+}

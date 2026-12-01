@@ -176,6 +176,211 @@ const DASHBOARD_OWNER = /^[A-Za-z0-9_.-]{1,32}$/.test(process.env.DASHBOARD_OWNE
 const ACCOUNTS_FILE = path.join(__dirname, 'accounts.json');
 const ACCOUNTS_BACKUP_FILE = path.join(__dirname, 'accounts.backup.json');
 const CHAT_HISTORY_MS = 10 * 60 * 1000; // 10 Minuten
+const PAYMENTS_FILE = path.join(__dirname, 'payments.json');
+const PAYMENTS_MAX = 50000;
+const payments = [];
+const guiStates = new Map();
+const guiUpdateTimes = new Map();
+const guiClickTimes = new Map();
+
+function loadPayments() {
+  if (!fs.existsSync(PAYMENTS_FILE)) return;
+  try {
+    const raw = JSON.parse(fs.readFileSync(PAYMENTS_FILE, 'utf8'));
+    if (Array.isArray(raw)) {
+      for (const entry of raw.slice(-PAYMENTS_MAX)) {
+        if (entry && typeof entry.sender === 'string' && typeof entry.amount === 'number') payments.push(entry);
+      }
+    }
+  } catch (e) {
+    console.warn('[Zahlungen] payments.json nicht lesbar:', e.message);
+  }
+}
+
+function savePayments() {
+  const tmp = `${PAYMENTS_FILE}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(payments.slice(-PAYMENTS_MAX), null, 2), 'utf8');
+    fs.renameSync(tmp, PAYMENTS_FILE);
+  } catch (e) {
+    try { if (fs.existsSync(tmp)) fs.unlinkSync(tmp); } catch (_) {}
+    console.error('[Zahlungen] payments.json konnte nicht gespeichert werden:', e.message);
+  }
+}
+
+function parseConfiguredPatterns() {
+  const patterns = [];
+  const file = String(process.env.PAYMENT_REGEX_FILE || '').trim();
+  if (file) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(path.isAbsolute(file) ? file : path.join(__dirname, file), 'utf8'));
+      if (Array.isArray(parsed)) patterns.push(...parsed);
+    } catch (e) {
+      console.warn('[Zahlungen] PAYMENT_REGEX_FILE nicht lesbar:', e.message);
+    }
+  }
+  const envValue = String(process.env.PAYMENT_REGEX_PATTERNS || '').trim();
+  if (envValue) {
+    try {
+      const parsed = JSON.parse(envValue);
+      if (Array.isArray(parsed)) patterns.push(...parsed);
+    } catch (_) {
+      patterns.push(...envValue.split(/[;,\n]+/).map((x) => x.trim()).filter(Boolean));
+    }
+  }
+  if (!patterns.length) {
+    patterns.push(
+      { regex: '^ClashSMP\\s*\\|\\s*(?:[$€]\\s*)?([0-9][0-9.,]*\\s*[kKmMbB])\\s+(?:von|from)\\s+(.+?)\\s+(?:erhalten|received)\\.?$', senderGroup: 2, amountGroup: 1, flags: 'i' },
+      { regex: '^ClashSMP\\s*\\|\\s*(?:[$€]\\s*)?([0-9][0-9.,]*)\\s+(?:von|from)\\s+(.+?)\\s+(?:erhalten|received)\\.?$', senderGroup: 2, amountGroup: 1, flags: 'i' }
+    );
+  }
+  return patterns.map((p) => {
+    if (typeof p === 'string') return { regex: p };
+    return p && typeof p.regex === 'string' ? p : null;
+  }).filter(Boolean);
+}
+
+const paymentPatterns = parseConfiguredPatterns();
+
+function parsePaymentAmount(raw) {
+  let value = String(raw || '').replace(/[^\d.,kKmMbB]/g, '').trim();
+  if (!value) return null;
+  let suffix = '';
+  const suffixMatch = value.match(/([kKmMbB])$/);
+  if (suffixMatch) { suffix = suffixMatch[1].toLowerCase(); value = value.slice(0, -1); }
+  value = value.replace(/\s/g, '');
+  const dot = value.lastIndexOf('.');
+  const comma = value.lastIndexOf(',');
+  if (dot >= 0 && comma >= 0) {
+    const decimal = dot > comma ? '.' : ',';
+    const thousands = decimal === '.' ? ',' : '.';
+    value = value.split(thousands).join('');
+    value = value.replace(decimal, '.');
+  } else if (dot >= 0) {
+    const parts = value.split('.');
+    if (parts.length > 2) value = parts.join('');
+    else if (parts.length === 2 && parts[1].length === 3) value = parts.join('');
+    else value = value.replace('.', '.');
+  } else if (comma >= 0) {
+    const parts = value.split(',');
+    if (parts.length > 2) value = parts.join('');
+    else if (parts.length === 2 && parts[1].length === 3) value = parts.join('');
+    else value = value.replace(',', '.');
+  }
+  const number = Number(value);
+  if (!Number.isFinite(number)) return null;
+  const multiplier = suffix === 'k' ? 1000 : suffix === 'm' ? 1000000 : suffix === 'b' ? 1000000000 : 1;
+  return number * multiplier;
+}
+
+function stripMinecraftFormatting(text) {
+  return String(text || '').replace(/§./g, '').replace(/&([0-9a-fk-or])/gi, '');
+}
+
+function extractPayment(text) {
+  const clean = stripMinecraftFormatting(text).trim();
+  for (const spec of paymentPatterns) {
+    let re;
+    try { re = new RegExp(spec.regex, spec.flags || 'i'); } catch (_) { continue; }
+    const match = re.exec(clean);
+    if (!match) continue;
+    let sender = spec.senderGroup !== undefined ? match[spec.senderGroup] : match.groups?.sender;
+    let amountRaw = spec.amountGroup !== undefined ? match[spec.amountGroup] : match.groups?.amount;
+    if (!sender && match.groups?.sender) sender = match.groups.sender;
+    if (!amountRaw && match.groups?.amount) amountRaw = match.groups.amount;
+    sender = String(sender || '').replace(/[<>\[\]]/g, '').trim();
+    const amount = parsePaymentAmount(amountRaw);
+    if (sender && amount !== null && amount >= 0) return { sender: sender.slice(0, 64), amount, originalText: text };
+  }
+  return null;
+}
+
+function addPayment(username, text) {
+  const parsed = extractPayment(text);
+  if (!parsed) return;
+  const receivingManager = connUser(username);
+  const entry = {
+    timestamp: Date.now(),
+    recipientAccount: { managerName: receivingManager, minecraftName: connUser(username) },
+    sender: parsed.sender,
+    amount: parsed.amount,
+    originalText: parsed.originalText
+  };
+  const identity = `${entry.recipientAccount.managerName}|${entry.sender}|${entry.amount}|${entry.originalText}`;
+  const hash = crypto.createHash('sha1').update(identity).digest('hex');
+  const now = entry.timestamp;
+  const duplicate = payments.some((p) => p.hash === hash && now - p.timestamp < 10000);
+  if (duplicate) return;
+  entry.hash = hash;
+  payments.push(entry);
+  while (payments.length > PAYMENTS_MAX) payments.shift();
+  savePayments();
+  io.emit('payments-changed');
+}
+
+loadPayments();
+
+function sanitizeGuiText(value) {
+  return String(value ?? '').replace(/§./g, '').replace(/\u00a7./g, '').replace(/[\uE000-\uF8FF]/gu, '').trim();
+}
+
+function bedrockItemName(item) {
+  if (!item) return '';
+  return sanitizeGuiText(item.name || item.nameTag || item.customName || item.displayName || item.type || item.id || (item.networkId != null ? `item:${item.networkId}` : ''));
+}
+
+function updateBedrockGui(username, packetName, packet) {
+  const key = `${packetName}:${JSON.stringify(packet || {}).slice(0, 500)}`;
+  const now = Date.now();
+  const last = guiUpdateTimes.get(username);
+  if (last && now - last < 250 && packetName !== 'container_open' && packetName !== 'container_close') return;
+  guiUpdateTimes.set(username, now);
+  let state = guiStates.get(username);
+  if (packetName === 'container_close') {
+    guiStates.delete(username);
+    io.emit('gui-update', { account: username, gui: null });
+    return;
+  }
+  if (packetName === 'container_open') {
+    const size = Number(packet.size || packet.windowSize || packet.inventorySize || 27) || 27;
+    state = {
+      account: username,
+      title: sanitizeGuiText(packet.title || packet.name || packet.containerName || 'Bedrock-GUI'),
+      type: String(packet.type || packet.windowType || 'container'),
+      size,
+      slots: Array.from({ length: size }, (_, index) => ({ index, itemName: '', displayName: '', count: 0, lore: [] }))
+    };
+  }
+  if (!state) return;
+  if (packetName === 'inventory_content') {
+    const entries = packet.items || packet.slots || packet.inventory || [];
+    for (let i = 0; i < entries.length && i < state.slots.length; i++) {
+      const item = entries[i];
+      state.slots[i] = {
+        index: i,
+        itemName: bedrockItemName(item),
+        displayName: sanitizeGuiText(item?.displayName || item?.customName || item?.nameTag || ''),
+        count: Number(item?.count || item?.amount || 0) || 0,
+        lore: Array.isArray(item?.lore) ? item.lore.map(sanitizeGuiText).filter(Boolean) : []
+      };
+    }
+  }
+  if (packetName === 'inventory_slot') {
+    const index = Number(packet.slot ?? packet.inventory_slot);
+    if (Number.isInteger(index) && index >= 0 && index < state.slots.length) {
+      const item = packet.item;
+      state.slots[index] = {
+        index,
+        itemName: bedrockItemName(item),
+        displayName: sanitizeGuiText(item?.displayName || item?.customName || item?.nameTag || ''),
+        count: Number(item?.count || item?.amount || 0) || 0,
+        lore: Array.isArray(item?.lore) ? item.lore.map(sanitizeGuiText).filter(Boolean) : []
+      };
+    }
+  }
+  guiStates.set(username, state);
+  io.emit('gui-update', { account: username, gui: state });
+}
 
 const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL || '';
 const DISCORD_CHAT_WEBHOOK_URL = process.env.DISCORD_CHAT_WEBHOOK_URL || '';
@@ -3122,6 +3327,7 @@ function chatSegments(jsonMsg, lang) {
 
 function logChat(username, text, segs) {
   console.log(`[${username}] ${text}`);
+  addPayment(username, text);
   const serverId = connServerId(username);
   if (serverId !== DEFAULT_SERVER_ID) {
     // Weiterer Server: ins Dashboard und - falls in der Verwaltung ein Kanal eingetragen ist -
@@ -3219,6 +3425,10 @@ function startBot(username) {
     boat: ingame.createBoatDriver(bot, (m) => console.log(`[${username}] ${m}`)),
   };
   ingame.trackWorldName(bot); // fuer die Anzeige "Welt: ..." in der Bewegung
+  bot.on('windowOpen', () => publishJavaGui(username, bot));
+  bot.on('windowClose', () => publishJavaGui(username, bot));
+  bot.on('windowUpdate', () => publishJavaGui(username, bot));
+  bot.on('setSlot', () => publishJavaGui(username, bot));
   broadcastAccountList();
   // Microsoft-Login fertig (z.B. Code eingegeben) - der Login beim Server kommt erst danach
   if (bot._client && typeof bot._client.on === 'function') bot._client.on('session', () => msaAuthDone(username, bot));
@@ -3291,12 +3501,8 @@ function startBot(username) {
 
   bot.on('message', (jsonMsg) => {
     if (bots[username]?.bot !== bot) return;
-    // Alle Accounts sind auf demselben Server und sehen denselben Chat. logChat wertet
-    // aber nur den Chat der Chat-Quelle aus (Webseite, Verlauf, Discord-Spiegel) - bei allen
-    // anderen blieb nur eine doppelte Zeile in der Konsole uebrig. Bei vielen Accounts war
-    // das jede Chatnachricht 15-20x im Log. Statusmeldungen ("--- eingeloggt ---" usw.)
-    // laufen weiterhin fuer jeden Account ueber logChat.
-    if (username !== chatSourceOf(connServerId(username))) return;
+    // Jeder Account kann Zahlungen empfangen; die zentrale Chat-Auswertung verarbeitet
+    // die Nachricht fuer alle Accounts, waehrend die Anzeige weiterhin der Chat-Quelle folgt.
     logChat(username, jsonMsg.toString(), chatSegments(jsonMsg, bot.registry && bot.registry.language));
   });
 
@@ -3972,6 +4178,26 @@ function connectBedrockClient(username, acc, route) {
 
   bots[username].bot = client;
   bots[username].packetCounters = packetCounters;
+  client.on('text', (packet) => {
+    if (bots[username]?.bot !== client) return;
+    const text = packet && (packet.message || packet.cleanedMessage || (typeof packet.params?.message === 'string' ? packet.params.message : null));
+    if (typeof text === 'string') logChat(username, text);
+  });
+  client.on('packet', (packet) => {
+    if (bots[username]?.bot !== client) return;
+    const name = packet && (packet.name || packet.packetName);
+    const data = packet && (packet.params || packet.data || packet);
+    if (!name) return;
+    if (['container_open', 'inventory_content', 'inventory_slot', 'container_close'].includes(name)) {
+      updateBedrockGui(username, name, data);
+    }
+  });
+  for (const packetName of ['container_open', 'inventory_content', 'inventory_slot', 'container_close']) {
+    client.on(packetName, (packet) => {
+      if (bots[username]?.bot !== client) return;
+      updateBedrockGui(username, packetName, packet);
+    });
+  }
   attempt.ref = client;
   broadcastAccountList();
   // Xbox-/Microsoft-Login fertig (z.B. Code eingegeben) - die Verbindung zum Server kommt danach
@@ -5028,6 +5254,36 @@ function windowTitleText(bot) {
   }
 }
 
+function publishJavaGui(username, bot) {
+  if (!bot) return;
+  const snapshot = ingame.inventorySnapshot(bot, { formatTitle: windowTitleFor(bot) });
+  const win = snapshot.window;
+  if (!win) {
+    guiStates.delete(username);
+    io.emit('gui-update', { account: username, gui: null });
+    return;
+  }
+  const gui = {
+    account: username,
+    title: sanitizeGuiText(win.title?.text || ''),
+    type: String(win.type || 'window'),
+    size: (win.slots || []).length,
+    slots: (win.slots || []).map((slot, index) => ({
+      index,
+      itemName: slot?.name || slot?.label || '',
+      displayName: slot?.custom || slot?.label || '',
+      count: Number(slot?.count || 0),
+      lore: (slot?.lore || []).map((line) => typeof line === 'string' ? line : (line.text || '')).filter(Boolean)
+    }))
+  };
+  const now = Date.now();
+  const last = guiUpdateTimes.get(username) || 0;
+  if (now - last < 250) return;
+  guiUpdateTimes.set(username, now);
+  guiStates.set(username, gui);
+  io.emit('gui-update', { account: username, gui });
+}
+
 app.get('/api/inventory/:username', requireAccountAccess, (req, res) => {
   const bot = javaBotFor(req, res);
   if (!bot) return;
@@ -5113,6 +5369,13 @@ app.post('/api/inventory/:username/hold', requireAccountAccess, (req, res) => {
 
 // Offene Fenster (Kisten, Menues von Plugins ...): klicken und schliessen
 app.post('/api/inventory/:username/window-click', requireAccountAccess, async (req, res) => {
+  if (!req.user || req.user.role === 'user') {
+    return res.status(403).json({ error: 'GUI-Klicks sind nur fuer Owner und Admins erlaubt.' });
+  }
+  const now = Date.now();
+  const last = guiClickTimes.get(req.params.username) || 0;
+  if (now - last < 1000) return res.status(429).json({ error: 'Bitte maximal einen GUI-Klick pro Sekunde.' });
+  guiClickTimes.set(req.params.username, now);
   const bot = javaBotFor(req, res);
   if (!bot) return;
   const b = req.body || {};
@@ -5131,6 +5394,27 @@ app.post('/api/inventory/:username/window-click', requireAccountAccess, async (r
     auditWeb(req, 'Klick im Fenster', req.params.username,
       `${button === 1 ? 'Rechtsklick' : 'Linksklick'} auf ${what}${title ? ` in „${title}“` : ''}`);
     res.json({ ok: true });
+  } catch (e) {
+    res.status(400).json({ error: e.message });
+  }
+});
+
+app.post('/api/inventory/:username/window-text', requireAccountAccess, async (req, res) => {
+  if (!req.user || req.user.role === 'user') {
+    return res.status(403).json({ error: 'GUI-Eingaben sind nur fuer Owner und Admins erlaubt.' });
+  }
+  const now = Date.now();
+  const last = guiClickTimes.get(`text:${req.params.username}`) || 0;
+  if (now - last < 1000) return res.status(429).json({ error: 'Bitte Eingaben langsam senden.' });
+  guiClickTimes.set(`text:${req.params.username}`, now);
+  const bot = javaBotFor(req, res);
+  if (!bot) return;
+  const text = typeof req.body?.text === 'string' ? req.body.text.trim() : '';
+  if (!text) return res.status(400).json({ error: 'Text fehlt' });
+  try {
+    const r = await ingame.windowRename(bot, text);
+    auditWeb(req, 'GUI-Eingabe gesendet', req.params.username, `„${text.slice(0, 35)}“`);
+    res.json(r);
   } catch (e) {
     res.status(400).json({ error: e.message });
   }
@@ -5409,6 +5693,56 @@ app.post('/api/chat', (req, res) => {
   logChat(username, `(gesendet) ${message}`);
   auditWeb(req, message.trim().startsWith('/') ? 'Befehl gesendet' : 'Chat gesendet', username, `"${message}"`);
   res.json({ ok: true });
+});
+
+app.get('/api/payments', (req, res) => {
+  const visible = payments.filter((entry) => {
+    const key = `${entry.recipientAccount.managerName}`;
+    return canAccessAccount(req.user, key);
+  }).slice(-50000).reverse();
+  res.json({ payments: visible });
+});
+
+app.get('/api/gui/:username', requireAccountAccess, (req, res) => {
+  const username = req.params.username;
+  if (isBedrockAccount(connUser(username))) {
+    return res.json({ gui: guiStates.get(username) || null });
+  }
+  const bot = javaBotFor(req, res);
+  if (!bot) return;
+  try {
+    const snapshot = ingame.inventorySnapshot(bot, { formatTitle: windowTitleFor(bot) });
+    const win = snapshot.window;
+    if (!win) {
+      guiStates.delete(username);
+      io.emit('gui-update', { account: username, gui: null });
+      return res.json({ gui: null });
+    }
+    const slots = (win.slots || []).map((slot, index) => ({
+      index,
+      itemName: slot?.label || slot?.name || '',
+      displayName: slot?.custom || slot?.label || '',
+      count: Number(slot?.count || 0),
+      lore: (slot?.lore || []).map((line) => typeof line === 'string' ? line : (line.text || '')).filter(Boolean)
+    }));
+    const gui = {
+      account: username,
+      title: sanitizeGuiText(win.title?.text || ''),
+      type: String(win.type || 'window'),
+      size: slots.length,
+      slots
+    };
+    const now = Date.now();
+    const last = guiUpdateTimes.get(username);
+    if (!last || now - last >= 250) {
+      guiUpdateTimes.set(username, now);
+      guiStates.set(username, gui);
+      io.emit('gui-update', { account: username, gui });
+    }
+    res.json({ gui });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
 });
 
 io.on('connection', (socket) => {
