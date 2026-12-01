@@ -1,0 +1,4200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>AFK Manager - {{TITEL}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Press+Start+2P&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --bg-body: #0f1115;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(79, 140, 255, 0.10), transparent 60%);
+    --bg-card: #171921;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --text-main: #eef1f6;
+    --text-sub: #8a90a6;
+    --text-heading: #a7aec4;
+    --border-color: #33384a;
+    --border-row: rgba(255, 255, 255, 0.06);
+    --bg-input: #12141b;
+    --input-text: #eef1f6;
+    --accent: #4f8cff;
+    --accent-strong: #6ea1ff;
+    --accent-text: #ffffff;
+    --danger: #ef5b5b;
+    --chatlog-bg: #0b0c11;
+    --chat-time-color: #6fb1ff;
+    --status-online-bg: rgba(46, 204, 113, 0.14);
+    --status-online-text: #52e08a;
+    --status-online-dot: #34d97a;
+    --status-off-bg: rgba(255, 255, 255, 0.06);
+    --status-off-text: #9aa0b4;
+    --status-off-dot: #6b7186;
+    --status-other-bg: rgba(245, 166, 35, 0.14);
+    --status-other-text: #f6b94f;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(79, 140, 255, 0.12);
+    --tab-chip-text: #bcd4ff;
+    --tab-chip-border: rgba(79, 140, 255, 0.35);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="purple"] {
+    --bg-body: #150f1c;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(155, 89, 245, 0.12), transparent 60%);
+    --bg-card: #201a2c;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent: #9b59f5;
+    --accent-strong: #b07dfa;
+    --chatlog-bg: #120d18;
+    --chat-time-color: #c9a3ff;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #7b7191;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(155, 89, 245, 0.14);
+    --tab-chip-text: #dfc7ff;
+    --tab-chip-border: rgba(155, 89, 245, 0.4);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="green"] {
+    --bg-body: #0d1713;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(46, 204, 159, 0.12), transparent 60%);
+    --bg-card: #17221d;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent: #2ecc9f;
+    --accent-strong: #4fe0b7;
+    --accent-text: #06231a;
+    --chatlog-bg: #0b120f;
+    --chat-time-color: #7bdbc0;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #5f7a70;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(46, 204, 159, 0.14);
+    --tab-chip-text: #b8f0dc;
+    --tab-chip-border: rgba(46, 204, 159, 0.4);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="red"] {
+    --bg-body: #180f0f;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(255, 107, 82, 0.12), transparent 60%);
+    --bg-card: #241919;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent: #ff6b52;
+    --accent-strong: #ff8a70;
+    --chatlog-bg: #140d0d;
+    --chat-time-color: #ff9d82;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #8a6f6b;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(255, 107, 82, 0.14);
+    --tab-chip-text: #ffcfc2;
+    --tab-chip-border: rgba(255, 107, 82, 0.4);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="light"] {
+    --bg-body: #f0f1f5;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(79, 140, 255, 0.06), transparent 60%);
+    --bg-card: #ffffff;
+    --card-border: rgba(20, 25, 40, 0.08);
+    --card-shadow: 0 10px 30px rgba(30, 35, 60, 0.08);
+    --text-main: #1e1f26;
+    --text-sub: #666d80;
+    --text-heading: #4a5066;
+    --border-color: #d8d8de;
+    --border-row: #e9e9ee;
+    --bg-input: #f7f7f9;
+    --input-text: #1e1f26;
+    --accent: #3d7bfd;
+    --accent-strong: #5c92ff;
+    --accent-text: #ffffff;
+    --chatlog-bg: #f4f5f9;
+    --chat-time-color: #2f6fd1;
+    --status-online-bg: #dff5e4;
+    --status-online-text: #1f8f4e;
+    --status-online-dot: #22b25c;
+    --status-off-bg: #eceef2;
+    --status-off-text: #666d80;
+    --status-off-dot: #9aa0b4;
+    --status-other-bg: #fbe7c2;
+    --status-other-text: #8a6412;
+    --status-other-dot: #d68f14;
+    --tab-chip-bg: #e6ecfb;
+    --tab-chip-text: #2f4f9c;
+    --tab-chip-border: #b9c9f0;
+    --msa-bg: #fdf3d9;
+    --msa-border: #e0c477;
+  }
+
+  html[data-theme="orange"] {
+    --bg-body: #180f0a;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(255, 159, 64, 0.13), transparent 60%);
+    --bg-card: #241811;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent: #ff9f40;
+    --accent-strong: #ffb666;
+    --accent-text: #241400;
+    --chatlog-bg: #140d09;
+    --chat-time-color: #ffc588;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #8a7a6b;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(255, 159, 64, 0.15);
+    --tab-chip-text: #ffd4a3;
+    --tab-chip-border: rgba(255, 159, 64, 0.4);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="cyan"] {
+    --bg-body: #08161a;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(34, 211, 238, 0.13), transparent 60%);
+    --bg-card: #0f2126;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent: #22d3ee;
+    --accent-strong: #5fe3f5;
+    --accent-text: #052a2f;
+    --chatlog-bg: #08171b;
+    --chat-time-color: #7de8fa;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #5c8087;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(34, 211, 238, 0.14);
+    --tab-chip-text: #a6ecfa;
+    --tab-chip-border: rgba(34, 211, 238, 0.4);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="pink"] {
+    --bg-body: #180d15;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(255, 95, 168, 0.13), transparent 60%);
+    --bg-card: #241420;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent: #ff5fa8;
+    --accent-strong: #ff85c0;
+    --accent-text: #2b0619;
+    --chatlog-bg: #150b12;
+    --chat-time-color: #ffa8d4;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #8a6b7c;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(255, 95, 168, 0.15);
+    --tab-chip-text: #ffc2e2;
+    --tab-chip-border: rgba(255, 95, 168, 0.4);
+    --msa-bg: rgba(245, 166, 35, 0.10);
+    --msa-border: rgba(245, 166, 35, 0.35);
+  }
+
+  html[data-theme="mono"] {
+    --bg-body: #0c0c0d;
+    --bg-body-glow: radial-gradient(ellipse 900px 500px at 20% -10%, rgba(255, 255, 255, 0.06), transparent 60%);
+    --bg-card: #17171a;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --accent: #e4e6ec;
+    --accent-strong: #ffffff;
+    --accent-text: #101114;
+    --chatlog-bg: #09090a;
+    --chat-time-color: #b8bcc8;
+    --status-online-dot: #34d97a;
+    --status-off-dot: #7a7d87;
+    --status-other-dot: #f5a623;
+    --tab-chip-bg: rgba(255, 255, 255, 0.10);
+    --tab-chip-text: #e4e6ec;
+    --tab-chip-border: rgba(255, 255, 255, 0.28);
+    --msa-bg: rgba(255, 255, 255, 0.06);
+    --msa-border: rgba(255, 255, 255, 0.25);
+  }
+
+  /* ---------- Schriftarten (unabhaengig vom Farbschema waehlbar) ---------- */
+  html[data-font="orbitron"] { --font-display: 'Orbitron', 'Inter', sans-serif; }
+  html[data-font="rajdhani"] { --font-display: 'Rajdhani', 'Inter', sans-serif; }
+  html[data-font="bebas"] { --font-display: 'Bebas Neue', 'Inter', sans-serif; }
+  html[data-font="chakra"] { --font-display: 'Chakra Petch', 'Inter', sans-serif; }
+  html[data-font="audiowide"] { --font-display: 'Audiowide', 'Inter', sans-serif; }
+  html[data-font="press-start"] { --font-display: 'Press Start 2P', 'JetBrains Mono', monospace; }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:
+      var(--bg-body-glow),
+      var(--bg-body);
+    background-attachment: fixed;
+    color: var(--text-main);
+    margin: 0;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 2px 0;
+  }
+  .sub { color: var(--text-sub); font-size: 13px; }
+  .top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .status-strips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .status-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-heading);
+    width: fit-content;
+  }
+  .status-strip .strip-server { font-weight: 600; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status-strip.total { color: var(--text-sub); }
+  .status-strip .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-online-dot);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .picker-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .theme-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-picker label {
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .theme-picker select {
+    width: auto;
+    margin-bottom: 0;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  /* ---------- Konto-Leiste: Benutzer, Verwaltung, Abmelden ---------- */
+  .account-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px 5px 9px;
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-heading);
+    white-space: nowrap;
+  }
+  .user-chip svg { color: var(--text-sub); flex-shrink: 0; }
+  .user-chip .role-tag {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-strong);
+  }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .nav-pill svg { flex-shrink: 0; }
+  .nav-pill:active { transform: translateY(1px); }
+  .nav-pill:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .nav-pill.accent {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+    color: var(--accent-strong);
+  }
+  .nav-pill.accent:hover {
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+    border-color: var(--accent);
+  }
+  .nav-pill.neutral {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-sub);
+  }
+  .nav-pill.neutral:hover {
+    background: color-mix(in srgb, var(--text-sub) 10%, transparent);
+    color: var(--text-main);
+  }
+  /* minmax(0, 1fr) statt 1fr: sonst macht eine lange Zeile ohne Umbruch (z.B. Servername + Chat-Quelle
+     + Auto-Chat + Status) die ganze Spalte breiter als den Bildschirm - die Karten stehen dann
+     rechts über, links bleibt der normale Rand */
+  .layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 14px 0;
+    color: var(--text-heading);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h2::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .accounts-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .accounts-header h2 { margin: 0; }
+  input, select, button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--input-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  input, select { width: 100%; margin-bottom: 10px; }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  input::placeholder { color: var(--text-sub); }
+  button {
+    cursor: pointer;
+    background: var(--accent);
+    border: 1px solid transparent;
+    color: var(--accent-text);
+    font-weight: 600;
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+  button:hover { background: var(--accent-strong); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  button.stop {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    color: var(--danger);
+  }
+  button.stop:hover { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+  button.ghost {
+    background: transparent;
+    border-color: var(--border-color);
+    color: var(--text-sub);
+  }
+  button.ghost:hover {
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    color: var(--danger);
+  }
+  button.small {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+    margin-left: 0;
+  }
+  button.icon-btn {
+    padding: 5px 7px;
+    font-size: 12px;
+    line-height: 1;
+    border-radius: 999px;
+  }
+  .account-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-row);
+  }
+  .account-row:last-child { border-bottom: none; }
+  /* Einheitliche Account-Karte - immer gleich aufgebaut, egal welcher Status/Typ:
+     Zeile 1: Name + Abzeichen links, Status rechts
+     Zeile 2: feste Button-Plaetze (nicht passende Buttons bleiben ausgegraut stehen)
+     Zeile 3: Uptime-Balken */
+  .account-name-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 9px;
+    min-width: 0;
+  }
+  .account-name-line strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    flex: 0 0 auto;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .account-name-line .primary-badge { flex-shrink: 0; white-space: nowrap; }
+  /* Bei Platzmangel wird zuerst der Status gekuerzt (voller Text als Tooltip), nicht der Name */
+  .account-name-line .status {
+    margin-left: auto;
+    flex: 0 50 auto;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .status .status-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .account-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap; /* sehr schmale Handys: Symbole rutschen in die nächste Zeile statt aus der Karte */
+    row-gap: 6px;
+  }
+  .account-buttons .btn-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .account-buttons button.small { min-width: 58px; height: 28px; padding: 0 10px; }
+  .account-buttons button.icon-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .account-buttons button:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+  .account-buttons button.ghost:disabled:hover {
+    background: transparent;
+    border-color: var(--border-color);
+    color: var(--text-sub);
+  }
+  /* Stern beim Account, der gerade Chat-Quelle ist: hervorgehoben statt weggelassen */
+  .account-buttons button.star-active:disabled,
+  .account-buttons button.star-active:disabled:hover {
+    opacity: 1;
+    cursor: default;
+    color: var(--accent-strong);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .account-buttons button.notify-off { opacity: 0.55; }
+  .uptime-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  /* Zeitleiste des Tages: links 0 Uhr, rechts 24 Uhr. Farbig = zu dieser Uhrzeit online,
+     Lücken = offline, dunkler Grund = schon vorbei, Strich = jetzt. Feine Striche bei 6, 12, 18 Uhr. */
+  .uptime-bar {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    background: color-mix(in srgb, var(--text-sub) 13%, transparent);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .uptime-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .uptime-past {
+    position: absolute; top: 0; bottom: 0; left: 0;
+    background: color-mix(in srgb, var(--text-sub) 30%, transparent);
+  }
+  .uptime-seg {
+    position: absolute; top: 0; bottom: 0;
+    min-width: 2px;
+    background: var(--accent);
+  }
+  .uptime-now {
+    position: absolute; top: 0; bottom: 0;
+    width: 2px; margin-left: -1px;
+    background: var(--text-main);
+    opacity: 0.75;
+  }
+  .uptime-track { position: relative; flex: 1; min-width: 0; }
+  .uptime-detail {
+    margin-top: 4px;
+    padding-top: 13px; /* Platz für die Uhrzeiten unter dem Balken */
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-sub);
+  }
+  .uptime-detail b { color: var(--text-main); font-weight: 600; }
+  /* Uhrzeiten unter dem Balken (nur aufgeklappt), an denselben Stellen wie die feinen Striche */
+  .uptime-scale {
+    position: absolute;
+    left: 0; right: 0;
+    top: calc(100% + 3px);
+    height: 12px;
+    font-size: 9.5px; color: var(--text-sub);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .uptime-scale span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .uptime-scale span:nth-child(1) { left: 0; transform: none; }
+  .uptime-scale span:nth-child(2) { left: 25%; }
+  .uptime-scale span:nth-child(3) { left: 50%; }
+  .uptime-scale span:nth-child(4) { left: 75%; }
+  .uptime-scale span:nth-child(5) { right: 0; transform: none; }
+  .conn-tl { margin-bottom: 7px; }
+  .conn-tl .uptime-row { margin-top: 0; }
+  .conn-tl .uptime-bar { height: 5px; }
+  .uptime-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --tick: color-mix(in srgb, var(--text-main) 30%, transparent);
+    background:
+      linear-gradient(var(--tick), var(--tick)) 25% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--tick), var(--tick)) 75% 0 / 1px 100% no-repeat;
+  }
+  .autochat-area {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-row);
+  }
+  .autochat-list { margin-bottom: 8px; }
+  .autochat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-row);
+  }
+  .autochat-item:last-child { border-bottom: none; }
+  .autochat-item .tag {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent-strong);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .autochat-item .delay-tag {
+    background: var(--status-off-bg);
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .autochat-item .text { flex: 1; color: var(--text-main); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .autochat-add-row {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .autochat-add-row input { margin-bottom: 0; font-size: 12px; padding: 6px 8px; }
+  .autochat-text-input { flex: 1; min-width: 120px; }
+  .autochat-delay-input { width: 72px; flex-shrink: 0; }
+
+  /* ---------- Weitere Server eines Accounts ---------- */
+  .conn-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+  .conn-row {
+    border: 1px solid var(--border-row);
+    border-radius: 10px;
+    padding: 7px 9px 8px;
+    background: color-mix(in srgb, var(--accent) 3%, transparent);
+  }
+  .conn-head { display: flex; align-items: center; gap: 6px; min-width: 0; margin-bottom: 7px; }
+  /* Wird es eng, kürzt sich zuerst der Servername ("Steal a Sp…"), der Status bleibt lesbar */
+  .conn-server {
+    font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex: 0 1 auto; min-width: 0;
+  }
+  .conn-server::before { content: '↳ '; color: var(--text-sub); font-weight: 400; }
+  .conn-head .status { margin-left: auto; flex: 0 1 auto; min-width: 5.6em; white-space: nowrap; }
+  @media (max-width: 340px) { .conn-head .status { min-width: 0; } }
+  .conn-head .primary-badge { flex-shrink: 0; white-space: nowrap; }
+  .conn-add-area { margin-top: 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .conn-add-area select { width: auto; flex: 1 1 150px; margin-bottom: 0; font-size: 12px; padding: 6px 8px; }
+  .conn-add-area .sub { font-size: 11.5px; }
+  #chatServerSelect { width: auto; max-width: 160px; margin-bottom: 0; font-size: 12.5px; padding: 7px 8px; }
+
+  .uptime-text {
+    font-size: 11px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 78px; /* feste Breite -> Balken endet bei allen Accounts an derselben Stelle */
+    text-align: right;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+  }
+  .status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .status.online { background: var(--status-online-bg); color: var(--status-online-text); }
+  .status.online::before { background: var(--status-online-dot); }
+  .status.gestoppt { background: var(--status-off-bg); color: var(--status-off-text); }
+  .status.gestoppt::before { background: var(--status-off-dot); }
+  .status.other { background: var(--status-other-bg); color: var(--status-other-text); }
+  .status.queue { background: rgba(138, 99, 255, 0.14); color: #a97fff; }
+  .status.queue::before { background: #8a63ff; }
+  .status.other::before { background: var(--status-other-dot); animation: pulse-dot 1.4s ease-in-out infinite; }
+  .primary-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-strong);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .chat-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .chat-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chat-tools input {
+    width: 180px;
+    margin-bottom: 0;
+    font-size: 12.5px;
+    padding: 7px 10px;
+  }
+  /* Hochgescrollt: neue Nachrichten werfen einen nicht nach unten, sondern zeigen diesen Knopf */
+  .chatlog-wrap { position: relative; }
+  .chat-new-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    font-size: 12.5px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .chat-new-btn[hidden] { display: none; }
+  #chatlog {
+    height: 400px;
+    overflow-y: auto;
+    background: var(--chatlog-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #chatlog::-webkit-scrollbar { width: 8px; }
+  #chatlog::-webkit-scrollbar-track { background: transparent; }
+  #chatlog::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 8px;
+  }
+  .chat-line { margin-bottom: 5px; }
+  .chat-user { color: var(--chat-time-color); opacity: 0.85; }
+  .chat-off {
+    color: var(--text-sub);
+    font-style: italic;
+    padding: 10px;
+  }
+  .send-row { display: flex; gap: 8px; margin-top: 12px; }
+  .send-row select { width: 100px; flex-shrink: 0; margin-bottom: 0; font-size: 12px; padding: 10px 6px; }
+  .send-row input { margin-bottom: 0; flex: 1; min-width: 0; }
+  .send-row button { margin-bottom: 0; flex-shrink: 0; }
+  #tabBtn {
+    background: transparent;
+    border-color: var(--border-color);
+    color: var(--text-sub);
+    padding: 8px 14px;
+    font-weight: bold;
+  }
+  #tabBtn:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--accent-strong);
+  }
+  .tab-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tab-chip {
+    background: var(--tab-chip-bg);
+    color: var(--tab-chip-text);
+    border: 1px solid var(--tab-chip-border);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 12.5px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .tab-chip:hover, .tab-chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .msa-box {
+    background: var(--msa-bg);
+    border: 1px solid var(--msa-border);
+    border-left: 3px solid var(--status-other-dot);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .msa-box a {
+    color: var(--chat-time-color);
+    font-weight: bold;
+  }
+  .msa-code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    background: var(--chatlog-bg);
+    border: 1px solid var(--card-border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 6px 0;
+  }
+
+  .cat-card { text-align: center; }
+  .cat-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cat-svg {
+    width: 130px;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    animation: cat-breathe 3.2s ease-in-out infinite;
+    transform-origin: 60px 90px;
+  }
+  @keyframes cat-breathe {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.03); }
+  }
+  .cat-svg:hover { filter: brightness(1.05); }
+  .cat-svg.cat-bounce { animation: cat-bounce 0.5s ease; }
+  @keyframes cat-bounce {
+    0% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-14px) scale(1.04); }
+    55% { transform: translateY(0) scale(0.98); }
+    75% { transform: translateY(-4px) scale(1.01); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  .cat-body { fill: #e0a862; }
+  .cat-paw { fill: #e0a862; }
+  .cat-head { fill: #eab876; }
+  .cat-ear { fill: #e0a862; }
+  .cat-ear-inner { fill: #f5c2c2; }
+  .cat-nose { fill: #f08a9c; }
+  .cat-mouth { fill: none; stroke: #6b4a34; stroke-width: 1.6; stroke-linecap: round; }
+  .cat-tear { fill: none; stroke: #6fb1ff; stroke-width: 2; stroke-linecap: round; }
+  .cat-svg.sad .cat-mouth-happy { display: none !important; }
+  .cat-svg.sad .cat-mouth-sad { display: block !important; }
+  .cat-svg.sad .cat-tear { display: block !important; animation: cat-tear-fall 1.2s ease-in infinite; }
+  @keyframes cat-tear-fall {
+    0% { opacity: 0; transform: translateY(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(6px); }
+  }
+  .cat-whisker { stroke: #ffffff; stroke-width: 1.3; opacity: 0.8; }
+  .cat-eye-white { fill: #fffaf2; }
+  .cat-pupil { fill: #2b2118; transition: transform 0.08s ease; }
+  .cat-tail {
+    fill: #e0a862;
+    transform-origin: 18px 96px;
+    animation: cat-tail-wag 2.4s ease-in-out infinite;
+  }
+  @keyframes cat-tail-wag {
+    0%, 100% { transform: rotate(14deg); }
+    50% { transform: rotate(-6deg); }
+  }
+  html[data-theme="purple"] .cat-body, html[data-theme="purple"] .cat-paw, html[data-theme="purple"] .cat-ear, html[data-theme="purple"] .cat-tail { fill: #b28fd6; }
+  html[data-theme="purple"] .cat-head { fill: #c4a3e8; }
+  html[data-theme="green"] .cat-body, html[data-theme="green"] .cat-paw, html[data-theme="green"] .cat-ear, html[data-theme="green"] .cat-tail { fill: #7fb894; }
+  html[data-theme="green"] .cat-head { fill: #93cca8; }
+  html[data-theme="red"] .cat-body, html[data-theme="red"] .cat-paw, html[data-theme="red"] .cat-ear, html[data-theme="red"] .cat-tail { fill: #d68f7c; }
+  html[data-theme="red"] .cat-head { fill: #e5a690; }
+  html[data-theme="orange"] .cat-body, html[data-theme="orange"] .cat-paw, html[data-theme="orange"] .cat-ear, html[data-theme="orange"] .cat-tail { fill: #d69a5c; }
+  html[data-theme="orange"] .cat-head { fill: #e5b378; }
+  html[data-theme="cyan"] .cat-body, html[data-theme="cyan"] .cat-paw, html[data-theme="cyan"] .cat-ear, html[data-theme="cyan"] .cat-tail { fill: #6bb8c4; }
+  html[data-theme="cyan"] .cat-head { fill: #85cdd8; }
+  html[data-theme="pink"] .cat-body, html[data-theme="pink"] .cat-paw, html[data-theme="pink"] .cat-ear, html[data-theme="pink"] .cat-tail { fill: #d67fa8; }
+  html[data-theme="pink"] .cat-head { fill: #e594bd; }
+  html[data-theme="mono"] .cat-body, html[data-theme="mono"] .cat-paw, html[data-theme="mono"] .cat-ear, html[data-theme="mono"] .cat-tail { fill: #9a9ba3; }
+  html[data-theme="mono"] .cat-head { fill: #b5b6be; }
+  html[data-theme="mono"] .cat-ear-inner { fill: #6b6c74; }
+  html[data-theme="light"] .cat-whisker { stroke: #c8c8ce; }
+
+  .cat-bubble {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.85);
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    font-size: 12.5px;
+    font-family: var(--font-display);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--card-shadow);
+  }
+  .cat-bubble.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .roam-strip {
+    position: relative;
+    width: 100%;
+    height: 44px;
+    margin-top: 10px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .roam-cat {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 34px;
+    will-change: transform;
+  }
+  .roam-cat svg { width: 100%; height: 100%; display: block; }
+  .rc-body, .rc-head, .rc-ear { fill: #e0a862; }
+  .rc-eye { fill: #2b2118; }
+  .rc-leg { fill: #c9925a; transform-origin: top center; animation: rc-walk 0.5s ease-in-out infinite; }
+  .rc-leg1 { animation-delay: 0s; }
+  .rc-leg2 { animation-delay: 0.25s; }
+  .rc-leg3 { animation-delay: 0.12s; }
+  .rc-leg4 { animation-delay: 0.37s; }
+  @keyframes rc-walk {
+    0%, 100% { transform: rotate(-14deg); }
+    50% { transform: rotate(14deg); }
+  }
+  .rc-tail {
+    fill: none;
+    stroke: #e0a862;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transform-origin: 12px 20px;
+    animation: rc-tailwag 0.9s ease-in-out infinite;
+  }
+  @keyframes rc-tailwag {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-12deg); }
+  }
+  html[data-theme="purple"] .rc-body, html[data-theme="purple"] .rc-head, html[data-theme="purple"] .rc-ear { fill: #b28fd6; }
+  html[data-theme="purple"] .rc-tail { stroke: #b28fd6; }
+  html[data-theme="green"] .rc-body, html[data-theme="green"] .rc-head, html[data-theme="green"] .rc-ear { fill: #7fb894; }
+  html[data-theme="green"] .rc-tail { stroke: #7fb894; }
+  html[data-theme="red"] .rc-body, html[data-theme="red"] .rc-head, html[data-theme="red"] .rc-ear { fill: #d68f7c; }
+  html[data-theme="red"] .rc-tail { stroke: #d68f7c; }
+  html[data-theme="orange"] .rc-body, html[data-theme="orange"] .rc-head, html[data-theme="orange"] .rc-ear { fill: #d69a5c; }
+  html[data-theme="orange"] .rc-tail { stroke: #d69a5c; }
+  html[data-theme="cyan"] .rc-body, html[data-theme="cyan"] .rc-head, html[data-theme="cyan"] .rc-ear { fill: #6bb8c4; }
+  html[data-theme="cyan"] .rc-tail { stroke: #6bb8c4; }
+  html[data-theme="pink"] .rc-body, html[data-theme="pink"] .rc-head, html[data-theme="pink"] .rc-ear { fill: #d67fa8; }
+  html[data-theme="pink"] .rc-tail { stroke: #d67fa8; }
+  html[data-theme="mono"] .rc-body, html[data-theme="mono"] .rc-head, html[data-theme="mono"] .rc-ear { fill: #9a9ba3; }
+  html[data-theme="mono"] .rc-tail { stroke: #9a9ba3; }
+
+  /* ---------- Weitere Tiere (Hund, Fuchs, ...) - natürliche Farben, nicht vom Farbschema ---------- */
+  .pet-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .pet-header h2 { margin: 0; }
+  .pet-select { width: auto; max-width: 140px; margin: 0; padding: 4px 8px; font-size: 12.5px; }
+  .cat-svg.sad .pet-happy { display: none; }
+  .pet-wag { animation: pet-wag 0.7s ease-in-out infinite; }
+  .pet-wag-slow { animation: pet-wag 2.2s ease-in-out infinite; }
+  @keyframes pet-wag {
+    0%, 100% { transform: rotate(10deg); }
+    50% { transform: rotate(-10deg); }
+  }
+  .pet-flap-l { transform-origin: 30px 56px; animation: pet-flap-l 1.6s ease-in-out infinite; }
+  .pet-flap-r { transform-origin: 90px 56px; animation: pet-flap-r 1.6s ease-in-out infinite; }
+  @keyframes pet-flap-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(12deg); } }
+  @keyframes pet-flap-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+  .pet-gill { fill: none; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: pet-gill 1.8s ease-in-out infinite; }
+  @keyframes pet-gill { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .pet-blush { fill: #ff8fa8; opacity: 0.45; }
+  .pet-dark { fill: #2a2a30; stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; }
+  .pet-white { fill: #f7f6f3; }
+  html[data-theme="light"] .pet-white, html[data-theme="light"] .hs-light, html[data-theme="light"] .fx-white { stroke: #d6d6dc; stroke-width: 1; }
+  .pet-orange { fill: #f2a23a; }
+  .pet-pink-inner { fill: #f5b8c4; }
+  .pet-tongue { fill: #f07a8e; }
+  /* Hund */
+  .dg-fur { fill: #c8945c; } .dg-light { fill: #ecd3ad; } .dg-ear { fill: #8a5a34; }
+  .dg-tail { fill: none; stroke: #c8945c; stroke-width: 7; stroke-linecap: round; transform-origin: 90px 88px; }
+  /* Fuchs */
+  .fx-fur { fill: #e2793a; } .fx-white { fill: #fff4e8; } .fx-dark { fill: #3d2a20; }
+  .fx-tail { transform-origin: 86px 96px; }
+  /* Hase */
+  .hs-fur { fill: #cbbfb3; } .hs-light { fill: #f1ebe4; }
+  /* Axolotl */
+  .ax-skin { fill: #f6a7c3; } .ax-belly { fill: #fcd6e3; } .ax-gill { stroke: #e2668f; }
+  .ax-tail { transform-origin: 88px 90px; }
+  /* Laufende Tiere unten */
+  .rd-tail { fill: none; stroke: #c8945c; stroke-width: 4; stroke-linecap: round; transform-origin: 12px 18px; animation: rc-tailwag 0.45s ease-in-out infinite; }
+  .rf-tail { transform-origin: 14px 18px; animation: rc-tailwag 0.9s ease-in-out infinite; }
+  .ra-tail { transform-origin: 12px 23px; animation: rc-tailwag 1.2s ease-in-out infinite; }
+  .rd-leg { fill: #a8774a; } .rf-leg { fill: #3d2a20; } .rh-leg { fill: #b3a69a; } .ra-leg { fill: #e58cab; }
+  .rp-leg { fill: #2a2a30; }
+  .r-hop { animation: r-hop 0.42s ease-in-out infinite; }
+  @keyframes r-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .r-waddle { transform-origin: 30px 34px; animation: r-waddle 0.6s ease-in-out infinite; }
+  @keyframes r-waddle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+  .control-account-select {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .control-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    max-width: 220px;
+    margin: 0 auto 14px auto;
+  }
+  .ctrl-btn {
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 700;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  .ctrl-btn:active, .ctrl-btn.active {
+    background: var(--accent-strong);
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  /* Wo ist der Account? (Dimension, Koordinaten, Blickrichtung) */
+  .pos-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+    margin: -4px 0 12px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .pos-box .pos-dim { font-weight: 600; }
+  .pos-box .pos-world { color: var(--text-sub); font-size: 11.5px; }
+  .pos-box .pos-coords {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--chatlog-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .pos-box .pos-coords:hover { border-color: var(--accent); }
+  .pos-box .pos-face, .pos-box .pos-alt { color: var(--text-sub); font-size: 11.5px; }
+  .pos-box .pos-alt { flex-basis: 100%; }
+  .vehicle-hint {
+    font-size: 12px;
+    color: var(--text-sub);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin: -4px 0 12px;
+    text-align: center;
+  }
+
+  /* ---------- Inventar ---------- */
+  .payments-view { margin-bottom: 14px; }
+  .payments-toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+  .payments-toolbar input, .payments-toolbar select { margin:0; width:auto; }
+  .payments-table-wrap { overflow-x:auto; }
+  .payments-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; min-width:720px; }
+  .payments-table th { position:sticky; top:0; z-index:2; background:var(--bg-card); }
+  .payments-table th, .payments-table td { padding:8px; border-bottom:1px solid var(--border-color); text-align:left; white-space:nowrap; }
+  .payments-table th { cursor:pointer; color:var(--text-sub); }
+  .payments-summary { font-weight:700; }
+  .group-row { background:color-mix(in srgb,var(--accent) 5%,transparent); }
+  .gui-command-row { display:flex; gap:8px; margin:8px 0; }
+  .gui-command-row input { flex:1; margin:0; }
+  .inv-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .inv-account-select { width: auto; max-width: 220px; margin-bottom: 0; }
+  .inv-status { font-size: 12.5px; color: var(--text-sub); margin-bottom: 8px; }
+  .inv-status:empty { display: none; }
+  .inv-body { max-width: 460px; margin: 0 auto; }
+  .inv-top { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 480px) {
+    .inv-equip { grid-template-columns: repeat(5, 34px); }
+    .inv-grid2 { grid-template-columns: repeat(2, 34px); }
+    .inv-equip .slot, .inv-grid2 .slot, #invCraftResult .slot { width: 34px; }
+    .inv-mid { order: 3; flex-basis: 100%; }
+    .slot .sym { font-size: 15px; }
+  }
+  .inv-equip { display: grid; grid-template-columns: repeat(5, 40px); gap: 4px; }
+  .inv-mid { flex: 1; min-width: 0; display: flex; justify-content: center; }
+  .inv-stats { font-size: 12px; color: var(--text-sub); display: flex; flex-direction: column; gap: 2px; align-items: center; }
+  .inv-craftgrid { display: flex; align-items: center; gap: 6px; }
+  .inv-grid2 { display: grid; grid-template-columns: repeat(2, 40px); gap: 4px; }
+  .inv-arrow { color: var(--text-sub); font-size: 15px; }
+  .inv-main, .inv-hotbar { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+  .inv-hotbar { margin-top: 8px; }
+  .slot {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    background: color-mix(in srgb, var(--text-main) 6%, transparent);
+    border: 1px solid var(--border-row);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .inv-equip .slot, .inv-grid2 .slot, #invCraftResult .slot { width: 40px; }
+  .slot:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .slot.selected { border-color: var(--accent-strong); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .slot.held { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent-strong) 70%, transparent); }
+  .slot.drop-target { border-color: var(--accent-strong); border-style: dashed; }
+  .slot img { width: 72%; height: 72%; object-fit: contain; image-rendering: pixelated; pointer-events: none; }
+  .slot .sym { font-size: 18px; line-height: 1; pointer-events: none; }
+  .slot .ph { font-size: 15px; opacity: 0.28; pointer-events: none; filter: grayscale(1); }
+  .slot .cnt {
+    position: absolute; right: 3px; bottom: 1px; font-size: 11px; font-weight: 700;
+    color: #fff; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000;
+    pointer-events: none;
+  }
+  .slot .dur { position: absolute; left: 4px; right: 4px; bottom: 3px; height: 3px; background: rgba(0, 0, 0, 0.5); border-radius: 2px; pointer-events: none; }
+  .slot .dur i { display: block; height: 100%; border-radius: 2px; }
+  .slot.ench::after {
+    content: ''; position: absolute; inset: 0; border-radius: 7px; pointer-events: none;
+    background: linear-gradient(120deg, transparent 30%, rgba(190, 120, 255, 0.28) 50%, transparent 70%);
+  }
+  .inv-detail { margin-top: 10px; font-size: 12.5px; }
+  .inv-detail:empty { display: none; }
+  .inv-detail .d-name { font-weight: 600; }
+  .inv-detail .d-sub { color: var(--text-sub); margin: 2px 0 8px; }
+  .inv-detail .d-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .inv-detail .d-ench { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 3px 0 2px; color: #b98cff; }
+  .inv-detail .d-ench .curse { color: #ff6b6b; }
+  .slot .hb-num { position: absolute; left: 3px; top: 1px; font-size: 9px; color: var(--text-sub); opacity: 0.7; pointer-events: none; }
+  .inv-craft { margin-top: 14px; border-top: 1px solid var(--border-row); padding-top: 10px; }
+  .inv-craft-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .inv-craft-head input { flex: 1 1 140px; margin: 0; }
+  .inv-recipes { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+  .inv-recipes .r-note { font-size: 12px; color: var(--text-sub); }
+  .recipe-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border: 1px solid var(--border-row); border-radius: 8px; font-size: 12.5px; }
+  .recipe-row .slot { width: 32px; flex: 0 0 32px; cursor: default; }
+  .recipe-row .r-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .recipe-row .r-name small { color: var(--text-sub); }
+
+  /* Offenes Fenster: Kiste, Menü eines Plugins, Ofen ... */
+  .win-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .win-title { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .win-text-row { display:flex; gap:8px; margin:8px 0; align-items:center; }
+  .win-text-row input { flex:1; margin:0; }
+  .win-close { flex: 0 0 auto; }
+  .win-close kbd { font: inherit; font-size: 10.5px; padding: 0 4px; margin-left: 4px; border: 1px solid var(--border-row); border-radius: 4px; opacity: 0.75; }
+  .win-note { font-size: 12px; color: var(--text-sub); margin: -2px 0 8px; }
+  .win-grid { display: grid; gap: 4px; margin: 0 auto; }
+  .win-proc { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .win-proc .slot, .win-col .slot, .win-grid.fixed .slot { width: 44px; }
+  .win-grid.fixed { grid-template-columns: repeat(3, 44px); margin: 0; }
+  .win-col { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .win-fire { font-size: 13px; opacity: 0.7; line-height: 1; }
+  .win-sep { font-size: 11.5px; color: var(--text-sub); margin: 12px 0 4px; }
+  .win-cursor { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; }
+  .win-cursor:empty { display: none; }
+  .win-cursor .slot { width: 34px; flex: 0 0 34px; cursor: default; border-color: var(--accent-strong); }
+  .win-cursor .c-text { flex: 1 1 160px; min-width: 0; }
+  .win-hint { font-size: 11.5px; color: var(--text-sub); margin-top: 10px; }
+  .inv-detail .d-lore { display: flex; flex-direction: column; gap: 1px; margin: 3px 0 2px; color: var(--text-sub); }
+  .inv-detail .d-help { font-size: 11.5px; color: var(--text-sub); margin-top: 6px; }
+  .inv-detail .d-name small { font-weight: 400; color: var(--text-sub); }
+
+  .cat-control-row {
+    display: block;
+  }
+  .cat-control-row > .card {
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: 380px minmax(0, 1fr);
+    }
+    .cat-control-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .cat-control-row > .card {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 800px) {
+    body { padding: 14px; }
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #chatlog { height: 300px; }
+  }
+
+  @media (max-width: 480px) {
+    .send-row { flex-wrap: wrap; }
+    /* Suche + Server-Auswahl im Chat-Kopf: Suchfeld schrumpft statt die Seite zu verbreitern */
+    .chat-tools { flex: 1 1 100%; min-width: 0; }
+    .chat-tools input { flex: 1 1 0; width: 0; min-width: 0; }
+    #chatServerSelect { flex: 0 1 auto; min-width: 0; }
+
+    .send-row input { flex: 1 1 100%; order: -1; margin-bottom: 6px; }
+  }
+
+  /* ---------- Eigenes Meldungs-Popup (ersetzt alert()) ---------- */
+  .msg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+  }
+  .msg-overlay.open { display: flex; animation: msgFade 0.15s ease-out; }
+  .msg-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    border-top: 3px solid var(--accent);
+    border-radius: 14px;
+    box-shadow: var(--card-shadow), 0 20px 50px rgba(0, 0, 0, 0.45);
+    padding: 20px 22px 18px;
+    color: var(--text-main);
+    animation: msgPop 0.18s ease-out;
+  }
+  .msg-box.error { border-top-color: var(--danger); }
+  .msg-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+    color: var(--text-main);
+  }
+  .msg-box.error .msg-title { color: var(--danger); }
+  .msg-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-sub);
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0 0 16px;
+  }
+  .msg-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .msg-actions button { padding: 8px 20px; border-radius: 999px; }
+  .msg-input { display: block; margin: 0 0 16px; }
+  .msg-box button.msg-cancel {
+    background: transparent;
+    border-color: var(--border-color);
+    color: var(--text-sub);
+  }
+  .msg-box button.msg-cancel:hover {
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
+    color: var(--text-main);
+  }
+  .msg-box button.danger-fill { background: var(--danger); color: #fff; }
+  .msg-box button.danger-fill:hover { background: color-mix(in srgb, var(--danger) 82%, #fff); }
+  @keyframes msgFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes msgPop { from { transform: translateY(8px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .msg-overlay.open, .msg-box { animation: none; }
+  }
+  /* iPhone/iPad: Safari zoomt beim Antippen in jedes Eingabefeld mit Schrift unter 16px hinein
+     (und bleibt gezoomt). Auf Handys und Touch-Geräten haben deshalb alle Felder und Auswahllisten
+     16px - auch Farbschema und Schriftart. Zoomen mit zwei Fingern bleibt erlaubt. */
+  @media (max-width: 768px), (hover: none) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <div>
+    <h1>AFK Manager</h1>
+    <div class="sub">Hauptserver: {{SERVER}}</div>
+    <div class="status-strips" id="statusStrips">
+      <span class="status-strip"><span class="dot"></span><span>– / – online</span></span>
+    </div>
+  </div>
+  <div class="picker-group">
+    <div class="theme-picker">
+      <label for="themeSelect">Farbschema:</label>
+      <select id="themeSelect">
+        <option value="dark">Blau (Standard)</option>
+        <option value="purple">Lila</option>
+        <option value="green">Grün</option>
+        <option value="red">Rot</option>
+        <option value="orange">Orange</option>
+        <option value="cyan">Cyan</option>
+        <option value="pink">Pink</option>
+        <option value="mono">Mono</option>
+        <option value="light">Hell</option>
+      </select>
+    </div>
+    <div class="theme-picker">
+      <label for="fontSelect">Schriftart:</label>
+      <select id="fontSelect">
+        <option value="default">Space Grotesk (Standard)</option>
+        <option value="orbitron">Orbitron</option>
+        <option value="rajdhani">Rajdhani</option>
+        <option value="bebas">Bebas Neue</option>
+        <option value="chakra">Chakra Petch</option>
+        <option value="audiowide">Audiowide</option>
+        <option value="press-start">Press Start 2P (Retro)</option>
+      </select>
+    </div>
+    <div class="account-bar" id="accountBadgeWrap" style="display:none;">
+      <span class="user-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="myUsernameLabel"></span>
+        <span class="role-tag" id="myRoleTag"></span>
+      </span>
+      <a href="/admin" class="nav-pill accent" id="adminLink" style="display:none;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+        Verwaltung
+      </a>
+      <button class="nav-pill neutral" id="paymentsNavBtn" type="button">Zahlungen</button>
+      <button class="nav-pill neutral" id="logoutBtn" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        Abmelden
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="msaContainer"></div>
+
+<div class="card payments-view" id="paymentsView" hidden>
+  <div class="accounts-header">
+    <h2 style="margin:0;">Zahlungen</h2>
+    <button class="small ghost" id="paymentsBackBtn" type="button">Zurück zum Dashboard</button>
+  </div>
+  <div class="payments-toolbar">
+    <select id="paymentPeriod">
+      <option value="today">Heute</option>
+      <option value="7">7 Tage</option>
+      <option value="30">30 Tage</option>
+      <option value="all" selected>Alle</option>
+    </select>
+    <select id="paymentRecipient"><option value="">Alle Empfänger</option></select>
+    <input id="paymentSender" placeholder="Absender filtern" />
+    <input id="paymentSearch" placeholder="Suche" />
+    <button class="small" id="paymentGroupBtn" type="button">Gruppenansicht</button>
+    <button class="small ghost" id="paymentCsvBtn" type="button">CSV exportieren</button>
+  </div>
+  <div class="payments-summary" id="paymentSummary"></div>
+  <div class="payments-table-wrap">
+    <table class="payments-table">
+      <thead><tr><th data-payment-sort="timestamp">Zeit</th><th data-payment-sort="recipient">Empfänger</th><th data-payment-sort="sender">Absender</th><th data-payment-sort="amount">Betrag</th><th>Originaltext</th></tr></thead>
+      <tbody id="paymentRows"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="layout">
+  <div>
+    <div class="card" id="addAccountCard">
+      <h2>Account hinzufügen</h2>
+      <!-- Bewusst kein "username"/"login" im Namen und kein Passwortfeld auf der Seite: sonst hält
+           Safari das für ein Login-Feld, schlägt das gespeicherte Passwort vor und springt hinein -->
+      <input type="text" id="mcNameInput" name="mc-ingame-name" placeholder="Minecraft-Name" maxlength="32"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             enterkeyhint="done" data-lpignore="true" data-1p-ignore data-form-type="other" />
+      <button id="addAccountBtn">Hinzufügen</button>
+      <div class="sub" style="margin-top:8px;">
+        Nach dem Start erscheint hier oben ein Microsoft-Login-Code, den du bestätigen musst.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="accounts-header">
+        <h2 style="margin:0;">Accounts</h2>
+        <div class="account-buttons">
+          <button class="small" onclick="startAllAccounts()">Alle starten</button>
+          <button class="small stop" onclick="stopAllAccounts()">Alle stoppen</button>
+        </div>
+      </div>
+      <div id="accountList"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="chat-header-row">
+        <h2 style="margin:0;">Chat <span id="chatPrimaryInfo" class="sub"></span></h2>
+        <div class="chat-tools">
+          <select id="chatServerSelect" title="Chat von welchem Server?" style="display:none"></select>
+          <input id="chatSearch" placeholder="Suche im Verlauf..." />
+          <button class="icon-btn ghost" id="exportChatBtn" title="Verlauf exportieren">⬇</button>
+        </div>
+      </div>
+      <div class="chatlog-wrap">
+        <div id="chatlog"></div>
+        <button type="button" class="chat-new-btn" id="chatNewBtn" hidden>↓ Neue Nachrichten</button>
+      </div>
+      <div class="send-row">
+        <select id="chatAccountSelect"></select>
+        <input id="chatInput" placeholder="Nachricht oder /befehl" />
+        <button id="tabBtn" title="Vervollständigen (wie Tab)">⇥</button>
+        <button id="sendChatBtn">Senden</button>
+      </div>
+      <div id="tabSuggestions" class="tab-suggestions"></div>
+    </div>
+
+    <div class="cat-control-row">
+      <div class="card">
+        <h2>Bewegung</h2>
+        <select id="controlAccountSelect" class="control-account-select" title="Welcher Account? (gilt auch fürs Inventar)"></select>
+        <div class="pos-box" id="posBox" hidden></div>
+        <div class="vehicle-hint" id="vehicleHint" hidden></div>
+
+        <div class="control-grid">
+          <div></div>
+          <button class="ctrl-btn" id="ctrlForward" title="Vorwärts">W</button>
+          <div></div>
+          <button class="ctrl-btn" id="ctrlLeft" title="Links">A</button>
+          <button class="ctrl-btn" id="ctrlJump" title="Springen">⤒</button>
+          <button class="ctrl-btn" id="ctrlRight" title="Rechts">D</button>
+          <div></div>
+          <button class="ctrl-btn" id="ctrlBack" title="Rückwärts">S</button>
+          <div></div>
+        </div>
+
+        <div class="control-row">
+          <button class="small" id="ctrlSneak">Schleichen</button>
+          <button class="small ghost" id="ctrlDismount">Absteigen</button>
+          <button class="small" id="ctrlLeftclick">Linksklick</button>
+          <button class="small" id="ctrlRightclick" title="Rechtsklick – gedrückt halten zum Essen, Trinken, Bogen spannen oder Schild heben">Rechtsklick</button>
+        </div>
+      </div>
+
+      <div class="card cat-card">
+        <div class="pet-header">
+          <h2 id="petTitle">Katzenpause</h2>
+          <select id="petSelect" class="pet-select" aria-label="Welches Tier?" title="Welches Tier?">
+            <option value="cat">🐱 Katze</option>
+            <option value="dog">🐶 Hund</option>
+            <option value="fox">🦊 Fuchs</option>
+            <option value="rabbit">🐰 Hase</option>
+            <option value="panda">🐼 Panda</option>
+            <option value="penguin">🐧 Pinguin</option>
+            <option value="axolotl">🩷 Axolotl</option>
+          </select>
+        </div>
+        <div class="cat-stage" id="catStage">
+          <div class="cat-bubble" id="catBubble"></div>
+          <svg id="catSvg" class="cat-svg" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="cat-tail" cx="18" cy="86" rx="8" ry="26" transform="rotate(20 18 86)"/>
+            <g class="cat-body-group">
+              <ellipse class="cat-body" cx="60" cy="82" rx="34" ry="22"/>
+              <ellipse class="cat-paw" cx="42" cy="100" rx="7" ry="6"/>
+              <ellipse class="cat-paw" cx="78" cy="100" rx="7" ry="6"/>
+              <g class="cat-head-group">
+                <polygon class="cat-ear" points="34,38 44,10 54,40"/>
+                <polygon class="cat-ear-inner" points="38,34 43,18 49,35"/>
+                <polygon class="cat-ear" points="86,38 76,10 66,40"/>
+                <polygon class="cat-ear-inner" points="82,34 77,18 71,35"/>
+                <circle class="cat-head" cx="60" cy="48" r="30"/>
+                <g class="cat-eye-l">
+                  <circle class="cat-eye-white" cx="48" cy="46" r="7"/>
+                  <circle class="cat-pupil" cx="48" cy="46" r="3.2"/>
+                </g>
+                <g class="cat-eye-r">
+                  <circle class="cat-eye-white" cx="72" cy="46" r="7"/>
+                  <circle class="cat-pupil" cx="72" cy="46" r="3.2"/>
+                </g>
+                <polygon class="cat-nose" points="60,54 56,60 64,60"/>
+                <path class="cat-mouth cat-mouth-happy" d="M60,60 Q54,68 46,62 M60,60 Q66,68 74,62" />
+                <path class="cat-mouth cat-mouth-sad" d="M60,62 Q54,58 46,64 M60,62 Q66,58 74,64" style="display:none" />
+                <path class="cat-tear" d="M44,50 q-3,5 0,9" style="display:none" />
+                <path class="cat-tear cat-tear-r" d="M76,50 q3,5 0,9" style="display:none" />
+                <line class="cat-whisker" x1="14" y1="50" x2="36" y2="52"/>
+                <line class="cat-whisker" x1="14" y1="58" x2="36" y2="58"/>
+                <line class="cat-whisker" x1="84" y1="52" x2="106" y2="50"/>
+                <line class="cat-whisker" x1="84" y1="58" x2="106" y2="58"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="sub" style="text-align:center; margin-top:6px;">Klick mich</div>
+      </div>
+    </div>
+
+    <div class="card" id="invCard">
+      <div class="inv-header">
+        <h2 style="margin:0;">Inventar</h2>
+        <select id="invAccountSelect" class="inv-account-select" title="Welcher Account? (gilt auch für die Bewegung)"></select>
+      </div>
+      <div class="gui-command-row">
+        <input id="guiCommandInput" placeholder="Befehl senden, z.B. /shop" />
+        <button class="small" id="guiCommandBtn" type="button">GUI öffnen</button>
+      </div>
+      <div class="inv-status" id="invStatus">Account auswählen.</div>
+      <div class="inv-body" id="invBody" hidden>
+        <div class="inv-window" id="invWindow" hidden>
+          <div class="win-head">
+            <div class="win-title" id="winTitle"></div>
+            <button class="small ghost win-close" id="winCloseBtn" title="Fenster schließen (Esc-Taste)">✕ Schließen <kbd>Esc</kbd></button>
+          </div>
+          <div class="win-note" id="winNote" hidden></div>
+          <div class="win-text-row" id="winTextRow" hidden>
+            <input id="winTextInput" maxlength="35" placeholder="Name oder Text eingeben" />
+            <button class="small" id="winTextBtn" type="button">Übernehmen</button>
+          </div>
+          <div class="win-container" id="winContainer"></div>
+          <div class="win-sep">Inventar</div>
+          <div class="inv-main" id="winMain"></div>
+          <div class="inv-hotbar" id="winHotbar"></div>
+          <div class="win-cursor" id="winCursor"></div>
+          <div class="inv-detail" id="winDetail"></div>
+          <div class="win-hint">Mit der Maus: direkt links- oder rechtsklicken. Am Handy: Item antippen und dann auswählen.</div>
+        </div>
+        <div id="invNormal">
+        <div class="inv-top">
+          <div class="inv-equip" id="invEquip"></div>
+          <div class="inv-mid">
+            <div class="inv-stats" id="invStats"></div>
+          </div>
+          <div class="inv-craftgrid">
+            <div class="inv-grid2" id="invCraftGrid"></div>
+            <span class="inv-arrow">→</span>
+            <div id="invCraftResult"></div>
+          </div>
+        </div>
+        <div class="inv-main" id="invMain"></div>
+        <div class="inv-hotbar" id="invHotbar"></div>
+        <div class="win-cursor" id="invCursor"></div>
+        <div class="inv-detail" id="invDetail"></div>
+        <div class="inv-craft">
+          <div class="inv-craft-head">
+            <button class="small ghost" id="invRecipesBtn">Rezepte anzeigen</button>
+            <input id="invRecipeFilter" placeholder="Rezept suchen..." hidden />
+          </div>
+          <div class="inv-recipes" id="invRecipes"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="roam-strip" id="roamStrip">
+  <div class="roam-cat" id="roamCat">
+    <svg viewBox="0 0 60 34" xmlns="http://www.w3.org/2000/svg">
+      <path class="rc-tail" d="M12,20 Q0,10 6,2"/>
+      <ellipse class="rc-body" cx="30" cy="20" rx="18" ry="9"/>
+      <rect class="rc-leg rc-leg1" x="16" y="26" width="4" height="8" rx="2"/>
+      <rect class="rc-leg rc-leg2" x="24" y="26" width="4" height="8" rx="2"/>
+      <rect class="rc-leg rc-leg3" x="34" y="26" width="4" height="8" rx="2"/>
+      <rect class="rc-leg rc-leg4" x="42" y="26" width="4" height="8" rx="2"/>
+      <circle class="rc-head" cx="50" cy="14" r="8"/>
+      <polygon class="rc-ear" points="46,8 48,2 51,8"/>
+      <polygon class="rc-ear" points="53,8 55,2 57,9"/>
+      <circle class="rc-eye" cx="53" cy="13" r="1.3"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Eigener Dialog (ersetzt die Browser-Fenster alert/confirm/prompt) -->
+<div class="msg-overlay" id="msgOverlay" role="dialog" aria-modal="true" aria-labelledby="msgTitle" aria-describedby="msgText">
+  <div class="msg-box" id="msgBox">
+    <h3 class="msg-title" id="msgTitle">Hinweis</h3>
+    <p class="msg-text" id="msgText"></p>
+    <input type="text" class="msg-input" id="msgInput" autocomplete="off" spellcheck="false" style="display:none">
+    <div class="msg-actions">
+      <button type="button" class="msg-cancel" id="msgCancel" style="display:none">Abbrechen</button>
+      <button type="button" id="msgOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+// ---------- Eigene Dialoge (statt Browser-alert/confirm/prompt) ----------
+const msgOverlay = document.getElementById('msgOverlay');
+const msgBox = document.getElementById('msgBox');
+const msgTitleEl = document.getElementById('msgTitle');
+const msgTextEl = document.getElementById('msgText');
+const msgInput = document.getElementById('msgInput');
+const msgOkBtn = document.getElementById('msgOk');
+const msgCancelBtn = document.getElementById('msgCancel');
+let msgReturnFocus = null;
+let msgResolve = null; // Aufloeser des gerade offenen Dialogs
+let msgMode = 'alert';
+
+function finishDialog(ok) {
+  if (!msgOverlay.classList.contains('open')) return;
+  const resolve = msgResolve;
+  const mode = msgMode;
+  const value = msgInput.value;
+  msgResolve = null;
+  msgOverlay.classList.remove('open');
+  if (msgReturnFocus && typeof msgReturnFocus.focus === 'function') {
+    try { msgReturnFocus.focus(); } catch (e) { /* egal */ }
+  }
+  msgReturnFocus = null;
+  if (!resolve) return;
+  if (mode === 'prompt') resolve(ok ? value : null);
+  else if (mode === 'confirm') resolve(!!ok);
+  else resolve(true);
+}
+
+function openDialog({ mode, text, title, isError = false, defaultValue = '', okLabel = 'OK', danger = false }) {
+  // Ist schon ein Dialog offen, wird er als "abgebrochen" beendet
+  if (msgOverlay.classList.contains('open')) finishDialog(false);
+  msgReturnFocus = document.activeElement;
+  msgMode = mode;
+  msgBox.classList.toggle('error', (mode === 'alert' && !!isError) || !!danger);
+  msgTitleEl.textContent = title || (mode === 'alert' ? (isError ? 'Fehler' : 'Hinweis') : (mode === 'confirm' ? 'Bestätigen' : 'Eingabe'));
+  msgTextEl.textContent = String(text); // textContent: kein HTML moeglich
+  msgInput.style.display = mode === 'prompt' ? 'block' : 'none';
+  msgInput.value = mode === 'prompt' ? String(defaultValue) : '';
+  msgCancelBtn.style.display = mode === 'alert' ? 'none' : '';
+  msgOkBtn.textContent = okLabel;
+  msgOkBtn.classList.toggle('danger-fill', !!danger);
+  msgOverlay.classList.add('open');
+  if (mode === 'prompt') { msgInput.focus(); msgInput.select(); }
+  else if (mode === 'confirm' && danger) msgCancelBtn.focus(); // Enter loescht nicht versehentlich
+  else msgOkBtn.focus();
+  return new Promise((resolve) => { msgResolve = resolve; });
+}
+
+// Meldung (ersetzt alert). isError = true -> rote Variante, sonst neutraler Hinweis
+function showMessage(text, isError = true) { openDialog({ mode: 'alert', text, isError }); }
+// Ja/Nein-Frage (ersetzt confirm) -> Promise<boolean>
+function showConfirm(text, opts = {}) { return openDialog({ mode: 'confirm', text, ...opts }); }
+// Texteingabe (ersetzt prompt) -> Promise<string | null> (null = abgebrochen)
+function showPrompt(text, defaultValue = '', opts = {}) { return openDialog({ mode: 'prompt', text, defaultValue, ...opts }); }
+
+msgOkBtn.addEventListener('click', () => finishDialog(true));
+msgCancelBtn.addEventListener('click', () => finishDialog(false));
+msgOverlay.addEventListener('click', (e) => { if (e.target === msgOverlay) finishDialog(false); });
+document.addEventListener('keydown', (e) => {
+  if (!msgOverlay.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); finishDialog(false); return; }
+  if (e.key === 'Enter' && e.target === msgInput) { e.preventDefault(); finishDialog(true); return; }
+  if (e.key === 'Tab') {
+    // Fokus im Dialog halten
+    const items = [msgInput, msgCancelBtn, msgOkBtn].filter((el) => el.getClientRects().length > 0);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+// ---------- Eigene Rolle laden (steuert, welche Buttons/Bereiche angezeigt werden) ----------
+let myRole = 'owner'; // Standard bis /api/me geladen ist (z.B. wenn kein Login aktiv ist)
+let myUsername = '';
+
+async function loadMyself() {
+  try {
+    const res = await fetch('/api/me');
+    if (!res.ok) return;
+    const me = await res.json();
+    myRole = me.role;
+    myUsername = me.username;
+  } catch (e) {
+    // Ohne /api/me einfach bei den Standardwerten bleiben (z.B. kein Login konfiguriert)
+  }
+
+  const badgeWrap = document.getElementById('accountBadgeWrap');
+  const usernameLabel = document.getElementById('myUsernameLabel');
+  const adminLink = document.getElementById('adminLink');
+  const addAccountCard = document.getElementById('addAccountCard');
+
+  if (myUsername) {
+    badgeWrap.style.display = '';
+    usernameLabel.textContent = myUsername;
+    document.getElementById('myRoleTag').textContent =
+      myRole === 'owner' ? 'Owner' : myRole === 'admin' ? 'Admin' : 'User';
+  }
+  if (myRole === 'owner' || myRole === 'admin') {
+    adminLink.style.display = '';
+  }
+  if (myRole === 'user' && addAccountCard) {
+    addAccountCard.style.display = 'none';
+  }
+  // Falls die Account-Liste schon vor dem Laden der Rolle angekommen ist, jetzt mit
+  // der korrekten Rolle neu rendern (verhindert kurzes Aufblitzen falscher Buttons)
+  if (lastAccountsList.length > 0) renderAccounts(lastAccountsList);
+}
+
+loadMyself();
+
+document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+  await fetch('/api/logout', { method: 'POST' });
+  window.location.href = '/login';
+});
+
+// ---------- Farbschema ----------
+const THEME_STORAGE_KEY = 'afk-manager-theme';
+
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
+  applyTheme(saved);
+  const select = document.getElementById('themeSelect');
+  select.value = saved;
+  select.addEventListener('change', () => {
+    applyTheme(select.value);
+    localStorage.setItem(THEME_STORAGE_KEY, select.value);
+  });
+}
+initTheme();
+
+// ---------- Schriftart ----------
+const FONT_STORAGE_KEY = 'afk-manager-font';
+
+function applyFont(font) {
+  if (font === 'default') {
+    document.documentElement.removeAttribute('data-font');
+  } else {
+    document.documentElement.setAttribute('data-font', font);
+  }
+}
+
+function initFont() {
+  const saved = localStorage.getItem(FONT_STORAGE_KEY) || 'default';
+  applyFont(saved);
+  const select = document.getElementById('fontSelect');
+  select.value = saved;
+  select.addEventListener('change', () => {
+    applyFont(select.value);
+    localStorage.setItem(FONT_STORAGE_KEY, select.value);
+  });
+}
+initFont();
+
+// ---------- Katze ----------
+const catMessages = ['Miau!', 'Streichel mich!', 'Pfoten hoch 🐾', 'Purr~', 'Alles online?', 'Mach Pause!'];
+let catBubbleTimer = null;
+let dodgeCooldownUntil = 0;
+
+function showCatBubble(msg) {
+  const bubble = document.getElementById('catBubble');
+  if (!bubble) return;
+  bubble.textContent = msg;
+  bubble.classList.add('show');
+  clearTimeout(catBubbleTimer);
+  catBubbleTimer = setTimeout(() => bubble.classList.remove('show'), 2200);
+}
+
+function catHappy() {
+  const svg = document.getElementById('catSvg');
+  if (!svg) return;
+  svg.classList.remove('sad');
+  svg.classList.remove('cat-bounce');
+  void svg.offsetWidth;
+  svg.classList.add('cat-bounce');
+  showCatBubble(petConfig().happy);
+}
+
+function catSad() {
+  const svg = document.getElementById('catSvg');
+  if (!svg) return;
+  svg.classList.add('sad');
+  showCatBubble(petConfig().sad);
+}
+
+function launchConfetti() {
+  const colors = ['#4f8cff', '#52e08a', '#f6b94f', '#ef5b5b', '#c9a3ff'];
+  const container = document.createElement('div');
+  container.style.position = 'fixed';
+  container.style.inset = '0';
+  container.style.pointerEvents = 'none';
+  container.style.zIndex = '9999';
+  document.body.appendChild(container);
+
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    const size = 6 + Math.random() * 6;
+    piece.style.position = 'absolute';
+    piece.style.top = '-20px';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.width = size + 'px';
+    piece.style.height = size * 0.6 + 'px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.opacity = '0.9';
+    piece.style.borderRadius = '2px';
+    piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+    const duration = 2200 + Math.random() * 1400;
+    const drift = (Math.random() - 0.5) * 200;
+    piece.animate(
+      [
+        { transform: `translate(0, 0) rotate(0deg)`, opacity: 0.9 },
+        { transform: `translate(${drift}px, 100vh) rotate(${360 + Math.random() * 360}deg)`, opacity: 0.6 },
+      ],
+      { duration, easing: 'ease-in', fill: 'forwards' }
+    );
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => container.remove(), 3800);
+}
+
+function initCat() {
+  const svg = document.getElementById('catSvg');
+  const stage = document.getElementById('catStage');
+  if (!svg) return;
+
+  document.addEventListener('mousemove', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height * 0.35;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+
+    const eyeDist = Math.min(2.4, dist / 60);
+    const angle = Math.atan2(dy, dx);
+    const ox = Math.cos(angle) * eyeDist;
+    const oy = Math.sin(angle) * eyeDist;
+    svg.querySelectorAll('.cat-pupil').forEach((p) => { // neu suchen: das Tier kann gewechselt werden
+      p.style.transform = `translate(${ox}px, ${oy}px)`;
+    });
+
+    // Kleines Versteckspiel: wenn der Mauszeiger sehr nah kommt, weicht die Katze kurz aus
+    if (dist < 55 && Date.now() > dodgeCooldownUntil) {
+      dodgeCooldownUntil = Date.now() + 2500;
+      const dodgeX = dx >= 0 ? -22 : 22;
+      stage.style.transform = `translateX(${dodgeX}px)`;
+      setTimeout(() => {
+        stage.style.transform = '';
+      }, 380);
+    }
+  });
+
+  svg.addEventListener('click', () => {
+    svg.classList.remove('cat-bounce');
+    void svg.offsetWidth; // Reflow erzwingen, damit die Animation neu startet
+    svg.classList.add('cat-bounce');
+    const msgs = petConfig().msgs;
+    showCatBubble(msgs[Math.floor(Math.random() * msgs.length)]);
+  });
+}
+initCat();
+
+// ---------- Frei laufende Katze am unteren Rand ----------
+function initRoamingCat() {
+  const strip = document.getElementById('roamStrip');
+  const cat = document.getElementById('roamCat');
+  if (!strip || !cat) return;
+
+  let pos = Math.random() * 100;
+  let dir = 1;
+  let pauseUntil = 0;
+
+  function frame(time) {
+    const maxX = strip.clientWidth - cat.clientWidth;
+    if (maxX > 0) {
+      if (time > pauseUntil) {
+        pos += dir * petConfig().speed; // Pixel pro Frame, je nach Tier
+        if (pos >= maxX) {
+          pos = maxX;
+          dir = -1;
+          pauseUntil = time + 800 + Math.random() * 1200; // kurze Verschnaufpause an den Raendern
+        } else if (pos <= 0) {
+          pos = 0;
+          dir = 1;
+          pauseUntil = time + 800 + Math.random() * 1200;
+        }
+      }
+      cat.style.transform = `translateX(${pos}px) scaleX(${dir})`;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+initRoamingCat();
+
+// ---------- Welches Tier? (Katze, Hund, Fuchs ...) ----------
+// Gilt für das Widget und das Tier, das unten hin und her läuft. Gemerkt pro Browser.
+const PET_STORAGE_KEY = 'afk-manager-pet';
+const EYES = (lx, rx, y, r = 6.5, pr = 3.1) => `
+  <g class="cat-eye-l"><circle class="cat-eye-white" cx="${lx}" cy="${y}" r="${r}"/><circle class="cat-pupil" cx="${lx}" cy="${y}" r="${pr}"/></g>
+  <g class="cat-eye-r"><circle class="cat-eye-white" cx="${rx}" cy="${y}" r="${r}"/><circle class="cat-pupil" cx="${rx}" cy="${y}" r="${pr}"/></g>`;
+const MOUTHS = (y, w = 11) => `
+  <path class="cat-mouth cat-mouth-happy" d="M60,${y} Q${60 - w / 2},${y + 7} ${60 - w},${y + 2} M60,${y} Q${60 + w / 2},${y + 7} ${60 + w},${y + 2}"/>
+  <path class="cat-mouth cat-mouth-sad" d="M60,${y + 3} Q${60 - w / 2},${y - 1} ${60 - w},${y + 5} M60,${y + 3} Q${60 + w / 2},${y - 1} ${60 + w},${y + 5}" style="display:none"/>`;
+const TEARS = (lx, rx, y) => `
+  <path class="cat-tear" d="M${lx},${y} q-3,5 0,9" style="display:none"/>
+  <path class="cat-tear cat-tear-r" d="M${rx},${y} q3,5 0,9" style="display:none"/>`;
+const PET_DEFS = {
+  cat: { label: 'Katze', title: 'Katzenpause', speed: 0.55,
+    msgs: catMessages, happy: 'Yay, alle online! 🎉', sad: 'Schade, alle offline... 😿' },
+  dog: { label: 'Hund', title: 'Hundepause', speed: 0.7,
+    msgs: ['Wuff!', 'Wuff wuff!', 'Gassi? 🦴', 'Stöckchen!', 'Alles online?', 'Mach Pause!'],
+    happy: 'Wuff, alle online! 🎉', sad: 'Schade, alle offline... 🥺',
+    big: `
+      <path class="dg-tail pet-wag" d="M90,88 Q110,80 106,60"/>
+      <g class="cat-body-group">
+        <ellipse class="dg-fur" cx="60" cy="84" rx="32" ry="21"/>
+        <ellipse class="dg-light" cx="60" cy="88" rx="15" ry="13"/>
+        <ellipse class="dg-light" cx="44" cy="101" rx="8" ry="6"/>
+        <ellipse class="dg-light" cx="76" cy="101" rx="8" ry="6"/>
+        <g class="cat-head-group">
+          <circle class="dg-fur" cx="60" cy="46" r="28"/>
+          <ellipse class="dg-ear" cx="33" cy="48" rx="9" ry="19" transform="rotate(14 33 48)"/>
+          <ellipse class="dg-ear" cx="87" cy="48" rx="9" ry="19" transform="rotate(-14 87 48)"/>
+          <ellipse class="dg-light" cx="60" cy="60" rx="15" ry="11"/>
+          ${EYES(48, 72, 42)}
+          <ellipse class="pet-dark" cx="60" cy="54" rx="5" ry="3.6"/>
+          <path class="pet-tongue pet-happy" d="M56.5,61 q3.5,10 7,0 z"/>
+          ${MOUTHS(58)}
+          ${TEARS(43, 77, 47)}
+        </g>
+      </g>`,
+    small: `
+      <path class="rd-tail" d="M12,18 Q4,8 8,2"/>
+      <ellipse class="dg-fur" cx="30" cy="20" rx="18" ry="9"/>
+      <rect class="rc-leg rc-leg1 rd-leg" x="16" y="26" width="4" height="8" rx="2"/>
+      <rect class="rc-leg rc-leg2 rd-leg" x="24" y="26" width="4" height="8" rx="2"/>
+      <rect class="rc-leg rc-leg3 rd-leg" x="34" y="26" width="4" height="8" rx="2"/>
+      <rect class="rc-leg rc-leg4 rd-leg" x="42" y="26" width="4" height="8" rx="2"/>
+      <circle class="dg-fur" cx="49" cy="13" r="8"/>
+      <ellipse class="dg-light" cx="55" cy="16" rx="4.5" ry="3.4"/>
+      <circle class="pet-dark" cx="58.6" cy="14.8" r="1.4"/>
+      <ellipse class="dg-ear" cx="45" cy="14" rx="3" ry="6" transform="rotate(18 45 14)"/>
+      <circle class="rc-eye" cx="51.5" cy="11" r="1.3"/>` },
+  fox: { label: 'Fuchs', title: 'Fuchspause', speed: 0.65,
+    msgs: ['Kekeke!', 'Husch husch 🦊', 'Schlau, oder?', 'Hab ich was verpasst?', 'Alles online?', 'Mach Pause!'],
+    happy: 'Schlau gemacht, alle online! 🎉', sad: 'Schade, alle offline... 🥺',
+    big: `
+      <g class="fx-tail pet-wag-slow">
+        <ellipse class="fx-fur" cx="97" cy="82" rx="12" ry="25" transform="rotate(28 97 82)"/>
+        <ellipse class="fx-white" cx="107" cy="63" rx="7" ry="8.5" transform="rotate(28 107 63)"/>
+      </g>
+      <g class="cat-body-group">
+        <ellipse class="fx-fur" cx="60" cy="83" rx="31" ry="22"/>
+        <ellipse class="fx-white" cx="60" cy="89" rx="14" ry="13"/>
+        <ellipse class="fx-dark" cx="44" cy="101" rx="7" ry="6"/>
+        <ellipse class="fx-dark" cx="76" cy="101" rx="7" ry="6"/>
+        <g class="cat-head-group">
+          <polygon class="fx-fur" points="31,40 39,6 56,30"/>
+          <polygon class="fx-dark" points="36,30 40,12 49,28"/>
+          <polygon class="fx-fur" points="89,40 81,6 64,30"/>
+          <polygon class="fx-dark" points="84,30 80,12 71,28"/>
+          <circle class="fx-fur" cx="60" cy="48" r="28"/>
+          <path class="fx-white" d="M33,52 Q60,60 87,52 Q78,76 60,79 Q42,76 33,52 Z"/>
+          ${EYES(48, 72, 45, 6, 3)}
+          <ellipse class="pet-dark" cx="60" cy="61" rx="4.2" ry="3"/>
+          ${MOUTHS(64, 9)}
+          ${TEARS(43, 77, 50)}
+        </g>
+      </g>`,
+    small: `
+      <g class="rf-tail"><ellipse class="fx-fur" cx="9" cy="15" rx="9" ry="4.6" transform="rotate(-25 9 15)"/><ellipse class="fx-white" cx="2.5" cy="11.5" rx="3" ry="2.4" transform="rotate(-25 2.5 11.5)"/></g>
+      <ellipse class="fx-fur" cx="30" cy="20" rx="17" ry="8.5"/>
+      <rect class="rc-leg rc-leg1 rf-leg" x="17" y="26" width="3.5" height="8" rx="1.8"/>
+      <rect class="rc-leg rc-leg2 rf-leg" x="25" y="26" width="3.5" height="8" rx="1.8"/>
+      <rect class="rc-leg rc-leg3 rf-leg" x="34" y="26" width="3.5" height="8" rx="1.8"/>
+      <rect class="rc-leg rc-leg4 rf-leg" x="41" y="26" width="3.5" height="8" rx="1.8"/>
+      <polygon class="fx-fur" points="43,8 45,0 49,7"/>
+      <polygon class="fx-fur" points="49,7 52,0 54,8"/>
+      <circle class="fx-fur" cx="48" cy="13" r="7"/>
+      <polygon class="fx-fur" points="51,9.5 60,15 51,18.5"/>
+      <polygon class="fx-white" points="49,15.5 60,15 50,19.5"/>
+      <circle class="pet-dark" cx="59" cy="15" r="1.2"/>
+      <circle class="rc-eye" cx="51" cy="11.5" r="1.2"/>` },
+  rabbit: { label: 'Hase', title: 'Hasenpause', speed: 0.75,
+    msgs: ['Hopp hopp! 🐰', 'Möhre? 🥕', 'Mümmel mümmel', 'Hab ich Ohren!', 'Alles online?', 'Mach Pause!'],
+    happy: 'Hopp, alle online! 🎉', sad: 'Schade, alle offline... 🥺',
+    big: `
+      <circle class="hs-light" cx="93" cy="93" r="9"/>
+      <g class="cat-body-group">
+        <ellipse class="hs-fur" cx="60" cy="86" rx="30" ry="20"/>
+        <ellipse class="hs-light" cx="60" cy="90" rx="14" ry="12"/>
+        <ellipse class="hs-light" cx="45" cy="102" rx="9" ry="5.5"/>
+        <ellipse class="hs-light" cx="75" cy="102" rx="9" ry="5.5"/>
+        <g class="cat-head-group">
+          <ellipse class="hs-fur" cx="46" cy="22" rx="7.5" ry="21" transform="rotate(-9 46 22)"/>
+          <ellipse class="pet-pink-inner" cx="46" cy="23" rx="3.6" ry="15" transform="rotate(-9 46 23)"/>
+          <ellipse class="hs-fur" cx="74" cy="22" rx="7.5" ry="21" transform="rotate(9 74 22)"/>
+          <ellipse class="pet-pink-inner" cx="74" cy="23" rx="3.6" ry="15" transform="rotate(9 74 23)"/>
+          <circle class="hs-fur" cx="60" cy="56" r="25"/>
+          <ellipse class="hs-light" cx="60" cy="66" rx="12" ry="9"/>
+          ${EYES(49, 71, 51, 5.5, 2.8)}
+          <ellipse class="pet-blush" cx="42" cy="62" rx="4" ry="2.5"/>
+          <ellipse class="pet-blush" cx="78" cy="62" rx="4" ry="2.5"/>
+          <polygon class="cat-nose" points="60,63 57,59.5 63,59.5"/>
+          <rect class="pet-white" x="57" y="68" width="6" height="5" rx="1"/>
+          ${MOUTHS(64, 8)}
+          ${TEARS(45, 75, 55)}
+        </g>
+      </g>`,
+    small: `
+      <g class="r-hop">
+        <circle class="hs-light" cx="14" cy="18" r="4"/>
+        <ellipse class="hs-fur" cx="29" cy="21" rx="15" ry="9"/>
+        <rect class="rc-leg rc-leg1 rh-leg" x="19" y="27" width="5" height="6" rx="2.5"/>
+        <rect class="rc-leg rc-leg2 rh-leg" x="25" y="27" width="5" height="6" rx="2.5"/>
+        <rect class="rc-leg rc-leg3 rh-leg" x="35" y="27" width="3.5" height="6" rx="1.8"/>
+        <rect class="rc-leg rc-leg4 rh-leg" x="40" y="27" width="3.5" height="6" rx="1.8"/>
+        <ellipse class="hs-fur" cx="43" cy="7" rx="2.4" ry="6.5" transform="rotate(-14 43 7)"/>
+        <ellipse class="hs-fur" cx="47.5" cy="7" rx="2.4" ry="6.5" transform="rotate(10 47.5 7)"/>
+        <circle class="hs-fur" cx="46" cy="16" r="7"/>
+        <circle class="pet-pink-inner" cx="52.6" cy="17" r="1.2"/>
+        <circle class="rc-eye" cx="49" cy="14.5" r="1.2"/>
+      </g>` },
+  panda: { label: 'Panda', title: 'Pandapause', speed: 0.4,
+    msgs: ['Bambus? 🎋', 'Kuschelzeit!', 'Gähn... 😴', 'Kugeln ist auch Sport', 'Alles online?', 'Mach Pause!'],
+    happy: 'Juhu, alle online! 🎉', sad: 'Schade, alle offline... 🥺',
+    big: `
+      <g class="cat-body-group">
+        <ellipse class="pet-white" cx="60" cy="84" rx="33" ry="22"/>
+        <ellipse class="pet-dark" cx="33" cy="86" rx="9" ry="15"/>
+        <ellipse class="pet-dark" cx="87" cy="86" rx="9" ry="15"/>
+        <ellipse class="pet-dark" cx="44" cy="101" rx="9" ry="6"/>
+        <ellipse class="pet-dark" cx="76" cy="101" rx="9" ry="6"/>
+        <g class="cat-head-group">
+          <circle class="pet-dark" cx="36" cy="22" r="10"/>
+          <circle class="pet-dark" cx="84" cy="22" r="10"/>
+          <circle class="pet-white" cx="60" cy="46" r="29"/>
+          <ellipse class="pet-dark" cx="47" cy="47" rx="8.5" ry="11" transform="rotate(28 47 47)"/>
+          <ellipse class="pet-dark" cx="73" cy="47" rx="8.5" ry="11" transform="rotate(-28 73 47)"/>
+          ${EYES(48, 72, 45, 4.4, 2.5)}
+          <ellipse class="pet-dark" cx="60" cy="58" rx="4.6" ry="3.2"/>
+          ${MOUTHS(61, 8)}
+          ${TEARS(42, 78, 52)}
+        </g>
+      </g>`,
+    small: `
+      <ellipse class="pet-white" cx="30" cy="20" rx="18" ry="9.5"/>
+      <ellipse class="pet-dark" cx="38" cy="19" rx="5" ry="9"/>
+      <rect class="rc-leg rc-leg1 rp-leg" x="15" y="25" width="5" height="9" rx="2.5"/>
+      <rect class="rc-leg rc-leg2 rp-leg" x="23" y="25" width="5" height="9" rx="2.5"/>
+      <rect class="rc-leg rc-leg3 rp-leg" x="33" y="25" width="5" height="9" rx="2.5"/>
+      <rect class="rc-leg rc-leg4 rp-leg" x="41" y="25" width="5" height="9" rx="2.5"/>
+      <circle class="pet-dark" cx="46" cy="7" r="3.2"/>
+      <circle class="pet-white" cx="50" cy="14" r="8"/>
+      <ellipse class="pet-dark" cx="53.4" cy="13.2" rx="2.6" ry="2.1"/>
+      <circle class="pet-white" cx="53.8" cy="12.8" r="0.8"/>
+      <circle class="pet-dark" cx="57.4" cy="16.4" r="1.2"/>` },
+  penguin: { label: 'Pinguin', title: 'Pinguinpause', speed: 0.35,
+    msgs: ['Watschel watschel 🐧', 'Fisch? 🐟', 'Ist das kalt hier!', 'Ich trag immer Frack', 'Alles online?', 'Mach Pause!'],
+    happy: 'Yippie, alle online! 🎉', sad: 'Schade, alle offline... 🥶',
+    big: `
+      <ellipse class="pet-orange" cx="46" cy="104" rx="10" ry="4.5"/>
+      <ellipse class="pet-orange" cx="74" cy="104" rx="10" ry="4.5"/>
+      <g class="pet-flap-l"><ellipse class="pet-dark" cx="27" cy="72" rx="7" ry="21" transform="rotate(14 27 72)"/></g>
+      <g class="pet-flap-r"><ellipse class="pet-dark" cx="93" cy="72" rx="7" ry="21" transform="rotate(-14 93 72)"/></g>
+      <g class="cat-body-group">
+        <ellipse class="pet-dark" cx="60" cy="64" rx="33" ry="41"/>
+        <ellipse class="pet-white" cx="60" cy="76" rx="23" ry="27"/>
+        <g class="cat-head-group">
+          <circle class="pet-white" cx="50" cy="44" r="12.5"/>
+          <circle class="pet-white" cx="70" cy="44" r="12.5"/>
+          ${EYES(50, 70, 43, 4.5, 3)}
+          <ellipse class="pet-blush" cx="43" cy="53" rx="4" ry="2.4"/>
+          <ellipse class="pet-blush" cx="77" cy="53" rx="4" ry="2.4"/>
+          <polygon class="pet-orange" points="53,50 67,50 60,59"/>
+          ${TEARS(45, 75, 48)}
+        </g>
+      </g>`,
+    small: `
+      <g class="r-waddle">
+        <ellipse class="pet-orange" cx="27" cy="32.5" rx="4.5" ry="1.6"/>
+        <ellipse class="pet-orange" cx="35" cy="32.5" rx="4.5" ry="1.6"/>
+        <ellipse class="pet-dark" cx="30" cy="18" rx="10" ry="14.5"/>
+        <ellipse class="pet-white" cx="33.5" cy="20.5" rx="6" ry="10.5"/>
+        <ellipse class="pet-dark" cx="26" cy="19" rx="3" ry="8" transform="rotate(-12 26 19)"/>
+        <circle class="pet-white" cx="35" cy="8.5" r="2"/>
+        <circle class="rc-eye" cx="35.6" cy="8.5" r="1"/>
+        <polygon class="pet-orange" points="39,9.5 46,11.5 39,13.5"/>
+      </g>` },
+  axolotl: { label: 'Axolotl', title: 'Axolotlpause', speed: 0.3,
+    msgs: ['Blub! 🫧', 'Ich lächle immer :)', 'Spielst du Minecraft?', 'Wasser ist toll', 'Alles online?', 'Mach Pause!'],
+    happy: 'Blub blub, alle online! 🎉', sad: 'Schade, alle offline... 🥺',
+    big: `
+      <g class="ax-tail pet-wag-slow"><ellipse class="ax-skin" cx="98" cy="88" rx="17" ry="7" transform="rotate(-24 98 88)"/></g>
+      <g class="cat-body-group">
+        <ellipse class="ax-skin" cx="60" cy="85" rx="31" ry="19"/>
+        <ellipse class="ax-belly" cx="60" cy="90" rx="16" ry="11"/>
+        <ellipse class="ax-skin" cx="43" cy="101" rx="7" ry="5"/>
+        <ellipse class="ax-skin" cx="77" cy="101" rx="7" ry="5"/>
+        <g class="cat-head-group">
+          <path class="pet-gill ax-gill" stroke-width="5" d="M26,38 L10,28 M24,50 L6,48 M27,62 L11,70"/>
+          <path class="pet-gill ax-gill" stroke-width="5" d="M94,38 L110,28 M96,50 L114,48 M93,62 L109,70"/>
+          <ellipse class="ax-skin" cx="60" cy="50" rx="36" ry="26"/>
+          ${EYES(43, 77, 47, 5, 3)}
+          <ellipse class="pet-blush" cx="36" cy="58" rx="5" ry="3"/>
+          <ellipse class="pet-blush" cx="84" cy="58" rx="5" ry="3"/>
+          <path class="cat-mouth cat-mouth-happy" d="M46,59 Q60,70 74,59"/>
+          <path class="cat-mouth cat-mouth-sad" d="M47,66 Q60,58 73,66" style="display:none"/>
+          ${TEARS(38, 82, 51)}
+        </g>
+      </g>`,
+    small: `
+      <g class="ra-tail"><ellipse class="ax-skin" cx="7" cy="22" rx="9" ry="3.4" transform="rotate(-8 7 22)"/></g>
+      <ellipse class="ax-skin" cx="28" cy="25" rx="17" ry="6"/>
+      <rect class="rc-leg rc-leg1 ra-leg" x="17" y="29" width="3" height="5" rx="1.5"/>
+      <rect class="rc-leg rc-leg2 ra-leg" x="23" y="29" width="3" height="5" rx="1.5"/>
+      <rect class="rc-leg rc-leg3 ra-leg" x="33" y="29" width="3" height="5" rx="1.5"/>
+      <rect class="rc-leg rc-leg4 ra-leg" x="39" y="29" width="3" height="5" rx="1.5"/>
+      <path class="ax-gill" fill="none" stroke-width="2" stroke-linecap="round" d="M42,15 L38,8 M45,13.5 L44,6 M48,13.5 L50,6.5"/>
+      <ellipse class="ax-skin" cx="48" cy="20" rx="10" ry="7"/>
+      <circle class="rc-eye" cx="52.5" cy="18.5" r="1.2"/>
+      <path class="cat-mouth" stroke-width="1" d="M52,22.5 Q55,24.5 57.5,22"/>` },
+};
+let currentPet = 'cat';
+function petConfig() {
+  return PET_DEFS[currentPet] || PET_DEFS.cat;
+}
+function applyPet(name, save) {
+  if (!Object.prototype.hasOwnProperty.call(PET_DEFS, name)) name = 'cat';
+  currentPet = name;
+  const p = PET_DEFS[name];
+  const svg = document.getElementById('catSvg');
+  const roam = document.querySelector('#roamCat svg');
+  if (svg && p.big) svg.innerHTML = p.big;
+  if (roam && p.small) roam.innerHTML = p.small;
+  document.getElementById('petTitle').textContent = p.title;
+  document.getElementById('petSelect').value = name;
+  document.documentElement.dataset.pet = name;
+  if (save) {
+    try { localStorage.setItem(PET_STORAGE_KEY, name); } catch (e) { /* nur für diesen Besuch */ }
+  }
+}
+function initPetSelect() {
+  // Die Katze steht schon in der Seite - ihr Bild merken, damit man zurückwechseln kann
+  const svg = document.getElementById('catSvg');
+  const roam = document.querySelector('#roamCat svg');
+  if (svg) PET_DEFS.cat.big = svg.innerHTML;
+  if (roam) PET_DEFS.cat.small = roam.innerHTML;
+  let saved = null;
+  try { saved = localStorage.getItem(PET_STORAGE_KEY); } catch (e) { saved = null; }
+  if (saved && saved !== 'cat') applyPet(saved, false);
+  document.getElementById('petSelect').addEventListener('change', (e) => {
+    applyPet(e.target.value, true);
+    const svgNow = document.getElementById('catSvg');
+    svgNow.classList.remove('cat-bounce');
+    void svgNow.offsetWidth;
+    svgNow.classList.add('cat-bounce');
+    const msgs = petConfig().msgs;
+    showCatBubble(msgs[0]);
+  });
+}
+initPetSelect();
+
+const socket = io();
+
+const accountListEl = document.getElementById('accountList');
+const chatlogEl = document.getElementById('chatlog');
+const chatAccountSelect = document.getElementById('chatAccountSelect');
+const controlAccountSelect = document.getElementById('controlAccountSelect');
+const msaContainer = document.getElementById('msaContainer');
+const chatPrimaryInfo = document.getElementById('chatPrimaryInfo');
+
+let primaryUsername = null;
+let chatActive = false;
+const msaBoxes = {}; // username -> DOM element
+
+// ---------- Mehrere Server ----------
+const DEFAULT_SERVER = 'standard';
+let serverList = [];          // aus /api/servers
+let multiServerFlags = { java: true, bedrock: false };
+let chatServer = DEFAULT_SERVER; // von welchem Server der Chat angezeigt wird
+let chatStatusByServer = {};  // { serverId: { primary, active } }
+const chatServerSelect = document.getElementById('chatServerSelect');
+const openConnAddPanels = new Set(); // Accounts, deren "+ Server"-Bereich offen ist
+
+function serverName(id) {
+  const sv = serverList.find((x) => x.id === id);
+  return sv ? sv.name : id;
+}
+// "alpha" bzw. "alpha (Lobby)"
+function keyLabel(key) {
+  const k = String(key || '');
+  const i = k.lastIndexOf('@');
+  return i > 0 ? `${k.slice(0, i)} (${serverName(k.slice(i + 1))})` : k;
+}
+function msgServer(m) { return m.server || DEFAULT_SERVER; }
+// Nur der Accountname eines Schluessels ("alpha@lobby" -> "alpha")
+function accountPart(key) {
+  const k = String(key || '');
+  const i = k.lastIndexOf('@');
+  return i > 0 ? k.slice(0, i) : k;
+}
+
+async function loadServerList() {
+  try {
+    const res = await fetch('/api/servers');
+    if (!res.ok) return;
+    const data = await res.json();
+    serverList = Array.isArray(data.servers) ? data.servers : [];
+    if (data.multiServer) multiServerFlags = data.multiServer;
+  } catch (e) { /* naechster Versuch beim naechsten Ereignis */ }
+  if (lastAccountsList.length) renderAccounts(lastAccountsList);
+  updateChatServerSelect();
+}
+
+function applyChatStatus() {
+  const st = chatStatusByServer[chatServer] || (chatServer === DEFAULT_SERVER ? null : { primary: null, active: false });
+  if (st) {
+    primaryUsername = st.primary;
+    chatActive = st.active;
+  }
+}
+
+// Auswahl "Chat von Server ..." nur, wenn es weitere Server mit Java-Verbindungen gibt
+function updateChatServerSelect() {
+  const ids = Object.keys(chatStatusByServer).filter((id) => id === DEFAULT_SERVER || chatStatusByServer[id].primary);
+  if (ids.length <= 1) {
+    chatServerSelect.style.display = 'none';
+    if (chatServer !== DEFAULT_SERVER) { chatServer = DEFAULT_SERVER; refreshChatPanel(); }
+    return;
+  }
+  if (!ids.includes(chatServer)) { chatServer = DEFAULT_SERVER; refreshChatPanel(); }
+  const want = ids.map((id) => `${id}|${serverName(id)}`).join(',');
+  if (chatServerSelect.dataset.items !== want) {
+    chatServerSelect.innerHTML = '';
+    ids.forEach((id) => {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = serverName(id);
+      chatServerSelect.appendChild(opt);
+    });
+    chatServerSelect.dataset.items = want;
+  }
+  chatServerSelect.value = chatServer;
+  chatServerSelect.style.display = '';
+}
+
+// Chat-Fenster fuer den gewaehlten Server neu aufbauen (Quelle, Sende-Auswahl, Verlauf, Kopf)
+function refreshChatPanel() {
+  applyChatStatus();
+  fillChatAccountSelect();
+  redrawChatLog({ toBottom: true });
+  if (chatActive) updateChatStatusDisplay();
+}
+
+chatServerSelect.addEventListener('change', () => {
+  chatServer = chatServerSelect.value || DEFAULT_SERVER;
+  refreshChatPanel();
+});
+
+// Sende-Auswahl: alle Accounts/Verbindungen auf dem gerade gezeigten Chat-Server
+function fillChatAccountSelect(previous = chatAccountSelect.value) {
+  chatAccountSelect.innerHTML = '';
+  const items = [];
+  lastAccountsList.forEach((acc) => {
+    const isBedrock = acc.username.startsWith('.');
+    if (chatServer === DEFAULT_SERVER) {
+      items.push([acc.username, isBedrock ? `${acc.username} (Bedrock)` : acc.username]);
+    } else {
+      (acc.connections || []).filter((c) => c.server === chatServer).forEach((c) => {
+        items.push([c.key, isBedrock ? `${acc.username} (Bedrock)` : acc.username]);
+      });
+    }
+  });
+  items.forEach(([value, text]) => {
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = text;
+    chatAccountSelect.appendChild(opt);
+  });
+  if (items.some(([v]) => v === previous)) chatAccountSelect.value = previous;
+}
+
+async function addConnection(username) {
+  const sel = document.getElementById('connadd-select-' + username);
+  const server = sel ? sel.value : '';
+  if (!server) return;
+  const res = await fetch('/api/accounts/' + encodeURIComponent(username) + '/connections', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ server }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { showMessage(data.error || 'Fehler beim Hinzufügen'); return; }
+  openConnAddPanels.delete(username);
+}
+async function removeConnection(username, server) {
+  const confirmed = await showConfirm(`${username} vom Server "${serverName(server)}" entfernen?\nAuf dem Standardserver bleibt der Account.`, {
+    title: 'Server entfernen',
+    okLabel: 'Entfernen',
+    danger: true,
+  });
+  if (!confirmed) return;
+  const res = await fetch('/api/accounts/' + encodeURIComponent(username) + '/connections/' + encodeURIComponent(server), { method: 'DELETE' });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    showMessage(data.error || 'Fehler beim Entfernen');
+  }
+}
+function toggleConnAdd(username) {
+  if (openConnAddPanels.has(username)) openConnAddPanels.delete(username);
+  else openConnAddPanels.add(username);
+  renderAccounts(lastAccountsList);
+}
+
+const mcNameInput = document.getElementById('mcNameInput');
+document.getElementById('addAccountBtn').addEventListener('click', async () => {
+  const username = mcNameInput.value.trim();
+  if (!username) return;
+  const res = await fetch('/api/accounts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username }),
+  });
+  const data = await res.json();
+  if (!res.ok) showMessage(data.error || 'Fehler');
+  mcNameInput.value = '';
+});
+mcNameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); document.getElementById('addAccountBtn').click(); }
+});
+
+document.getElementById('sendChatBtn').addEventListener('click', sendChat);
+document.getElementById('tabBtn').addEventListener('click', () => handleTabComplete());
+
+let tabState = null; // { matches, index, baseText } fuer zyklisches Durch-Tabben/Antippen
+const tabSuggestionsEl = document.getElementById('tabSuggestions');
+
+document.getElementById('chatInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    sendChat();
+    return;
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    handleTabComplete();
+    return;
+  }
+  // Bei jeder anderen Taste: Tab-Zyklus zuruecksetzen
+  clearTabState();
+});
+
+function clearTabState() {
+  tabState = null;
+  tabSuggestionsEl.innerHTML = '';
+}
+
+async function handleTabComplete() {
+  const input = document.getElementById('chatInput');
+  const username = chatAccountSelect.value;
+  if (!username) return;
+
+  // Wenn wir schon mitten in einem Tab-Zyklus sind (z.B. per Taste/Button mehrfach gedrueckt),
+  // einfach zum naechsten Treffer springen
+  if (tabState && tabState.matches.length > 0) {
+    tabState.index = (tabState.index + 1) % tabState.matches.length;
+    applyTabMatch(input, tabState);
+    renderTabSuggestions();
+    return;
+  }
+
+  const text = input.value;
+
+  if (text.startsWith('/')) {
+    // Server-seitige Befehls-Vervollstaendigung (wie im echten Minecraft-Chat)
+    try {
+      const res = await fetch('/api/tabcomplete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, text }),
+      });
+      const data = await res.json();
+      if (data.matches && data.matches.length > 0) {
+        tabState = {
+          matches: data.matches,
+          index: 0,
+          baseText: text,
+          start: typeof data.start === 'number' ? data.start : null,
+          length: typeof data.length === 'number' ? data.length : null,
+        };
+        applyTabMatch(input, tabState);
+        renderTabSuggestions();
+      }
+    } catch (e) {
+      // still, kein Treffer
+    }
+  } else {
+    // Spielername-Vervollstaendigung anhand aktuell online sichtbarer Spieler
+    const parts = text.split(' ');
+    const lastWord = parts[parts.length - 1];
+    if (!lastWord) return;
+    try {
+      const res = await fetch('/api/players/' + encodeURIComponent(username));
+      const data = await res.json();
+      const matches = (data.players || []).filter((p) =>
+        p.toLowerCase().startsWith(lastWord.toLowerCase())
+      );
+      if (matches.length > 0) {
+        tabState = { matches, index: 0, baseText: text, start: null, length: null };
+        applyTabMatch(input, tabState);
+        renderTabSuggestions();
+      }
+    } catch (e) {
+      // kein Treffer
+    }
+  }
+}
+
+function renderTabSuggestions() {
+  tabSuggestionsEl.innerHTML = '';
+  if (!tabState || tabState.matches.length <= 1) return;
+  tabState.matches.forEach((m, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'tab-chip' + (i === tabState.index ? ' active' : '');
+    chip.textContent = m;
+    chip.onclick = () => {
+      tabState.index = i;
+      applyTabMatch(document.getElementById('chatInput'), tabState);
+      renderTabSuggestions();
+      document.getElementById('chatInput').focus();
+    };
+    tabSuggestionsEl.appendChild(chip);
+  });
+}
+
+function applyTabMatch(input, state) {
+  const match = state.matches[state.index];
+  if (state.start !== null && state.length !== null) {
+    // Server hat uns genau gesagt, welchen Bereich wir ersetzen sollen
+    const before = state.baseText.slice(0, state.start);
+    const after = state.baseText.slice(state.start + state.length);
+    input.value = before + match + after;
+  } else if (state.start === null && state.baseText.startsWith('/')) {
+    // Kein Bereich vom Server bekannt -> ganzen Text durch den Treffer ersetzen
+    input.value = match;
+  } else {
+    // Spielername: letztes Wort ersetzen
+    const parts = state.baseText.split(' ');
+    parts[parts.length - 1] = match;
+    input.value = parts.join(' ');
+  }
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+
+async function sendChat() {
+  const username = chatAccountSelect.value;
+  const message = document.getElementById('chatInput').value;
+  if (!username || !message) return;
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, message }),
+  });
+  if (!res.ok) {
+    // Nachricht im Eingabefeld stehen lassen, damit nichts verloren geht
+    const data = await res.json().catch(() => ({}));
+    showMessage(data.error || 'Nachricht konnte nicht gesendet werden');
+    return;
+  }
+  document.getElementById('chatInput').value = '';
+  clearTabState();
+  scrollChatToBottom(); // eigene Nachricht: nach unten, damit man sie sieht
+}
+
+async function startAccount(username) {
+  await fetch('/api/start/' + encodeURIComponent(username), { method: 'POST' });
+}
+async function stopAccount(username) {
+  await fetch('/api/stop/' + encodeURIComponent(username), { method: 'POST' });
+}
+async function removeAccount(username) {
+  const confirmed = await showConfirm('Account ' + username + ' wirklich entfernen?', {
+    title: 'Account entfernen',
+    okLabel: 'Entfernen',
+    danger: true,
+  });
+  if (!confirmed) return;
+  await fetch('/api/accounts/' + encodeURIComponent(username), { method: 'DELETE' });
+}
+async function makePrimary(username) {
+  await fetch('/api/accounts/' + encodeURIComponent(username) + '/make-primary', { method: 'POST' });
+}
+async function toggleNotifyElsewhere(username, currentlyEnabled) {
+  const res = await fetch('/api/accounts/' + encodeURIComponent(username) + '/notify-elsewhere', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: !currentlyEnabled }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    showMessage(data.error || 'Fehler beim Umschalten');
+  }
+  // Die neue Anzeige kommt automatisch ueber das 'accounts'-Socket-Event
+}
+function toggleAutoChat(username) {
+  const area = document.getElementById('autochat-' + username);
+  if (!area) return;
+  area.style.display = area.style.display === 'none' ? 'block' : 'none';
+}
+async function addAutoChat(username) {
+  const textEl = document.getElementById('autochat-text-' + username);
+  const delayEl = document.getElementById('autochat-delay-' + username);
+  const text = textEl ? textEl.value.trim() : '';
+  const delay = delayEl ? parseInt(delayEl.value, 10) : NaN;
+  if (!text) { showMessage('Bitte einen Text eingeben.', false); return; }
+  if (isNaN(delay) || delay < 0) { showMessage('Bitte eine gültige Verzögerung in Sekunden eingeben (0 oder mehr).', false); return; }
+  const res = await fetch('/api/accounts/' + encodeURIComponent(username) + '/autochat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, delaySeconds: delay }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { showMessage(data.error || 'Fehler beim Hinzufügen'); return; }
+  if (textEl) textEl.value = '';
+  if (delayEl) delayEl.value = '';
+}
+async function deleteAutoChat(username, index) {
+  await fetch('/api/accounts/' + encodeURIComponent(username) + '/autochat/' + index, { method: 'DELETE' });
+}
+async function renameAccountPrompt(username) {
+  const newName = await showPrompt(`Neuer Name für ${username}:`, username, {
+    title: 'Account umbenennen',
+    okLabel: 'Umbenennen',
+  });
+  if (!newName) return;
+  const trimmed = newName.trim();
+  if (!trimmed || trimmed === username) return;
+  const res = await fetch('/api/accounts/' + encodeURIComponent(username) + '/rename', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ newUsername: trimmed }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) showMessage(data.error || 'Fehler beim Umbenennen');
+}
+async function startAllAccounts() {
+  await fetch('/api/start-all', { method: 'POST' });
+}
+async function stopAllAccounts() {
+  await fetch('/api/stop-all', { method: 'POST' });
+}
+function statusClass(status) {
+  if (status === 'online') return 'online';
+  if (status === 'gestoppt') return 'gestoppt';
+  if (status && status.startsWith('Warteschlange')) return 'queue';
+  return 'other';
+}
+
+function formatDuration(ms) {
+  const totalMin = Math.floor((ms || 0) / 60000);
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h > 0) return `${h}h ${m}m`;
+  return `${m}m`;
+}
+
+// ---------- Zeitleiste "heute": links 0 Uhr, rechts 24 Uhr ----------
+// timeline vom Server: [[von, bis], ...] in Sekunden ab 0 Uhr (Uhrzeit des Managers)
+const DAY_SEC = 24 * 60 * 60;
+const openTimelines = new Set(); // aufgeklappte Zeitleisten - die Liste wird alle 30 s neu gebaut
+function clockText(sec) {
+  const v = Math.max(0, Math.min(DAY_SEC, Math.floor(sec / 60) * 60));
+  return `${Math.floor(v / 3600)}:${String(Math.floor((v % 3600) / 60)).padStart(2, '0')}`;
+}
+function timelineParts(timeline, nowSec) {
+  const clamp = (x) => Math.max(0, Math.min(DAY_SEC, x));
+  const now = Number.isFinite(nowSec) ? clamp(nowSec) : null;
+  const segs = (Array.isArray(timeline) ? timeline : [])
+    .filter((x) => Array.isArray(x) && Number.isFinite(x[0]) && Number.isFinite(x[1]) && x[1] > x[0])
+    .map(([a, b]) => [clamp(a), clamp(b)]);
+  const live = now !== null && segs.length > 0 && segs[segs.length - 1][1] >= now - 5;
+  const items = segs.map(([a, b], i) => (live && i === segs.length - 1 ? `seit ${clockText(a)}` : `${clockText(a)}–${clockText(b)}`));
+  return { segs, now, live, items };
+}
+function timelineList(items, max) {
+  if (items.length <= max) return items.join(', ');
+  return `${items.length - max} frühere, ${items.slice(-max).join(', ')}`;
+}
+function timelineHtml(key, timeline, nowSec, uptimeMs) {
+  const t = timelineParts(timeline, nowSec);
+  const pct = (x) => ((x / DAY_SEC) * 100).toFixed(3);
+  const open = openTimelines.has(key);
+  const tip = t.segs.length
+    ? `Online heute: ${timelineList(t.items, 8)} – zusammen ${formatDuration(uptimeMs)}. Balken = 0 bis 24 Uhr.`
+    : 'Heute noch nicht online. Balken = 0 bis 24 Uhr.';
+  const k = jsArg(key);
+  const bar = `<div class="uptime-bar" data-tl="${escapeHtml(key)}" role="button" tabindex="0" aria-expanded="${open}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" onclick="toggleTimeline(${k})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTimeline(${k})}">`
+    + (t.now !== null ? `<div class="uptime-past" style="width:${pct(t.now)}%"></div>` : '')
+    + t.segs.map(([a, b]) => `<div class="uptime-seg" style="left:${pct(a)}%;width:${pct(b - a)}%"></div>`).join('')
+    + (t.now !== null ? `<div class="uptime-now" style="left:${pct(t.now)}%"></div>` : '')
+    + '</div>';
+  const track = `<div class="uptime-track">${bar}<div class="uptime-scale" data-tl="${escapeHtml(key)}"${open ? '' : ' hidden'}>`
+    + '<span>0</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div></div>';
+  const text = t.segs.length
+    ? `Online: <b>${escapeHtml(timelineList(t.items, 30))}</b>${t.live ? '' : ' (gerade offline)'}`
+    : 'Heute noch nicht online.';
+  const detail = `<div class="uptime-detail" data-tl="${escapeHtml(key)}"${open ? '' : ' hidden'}>${text}</div>`;
+  return { bar: track, detail };
+}
+function toggleTimeline(key) {
+  if (openTimelines.has(key)) openTimelines.delete(key);
+  else openTimelines.add(key);
+  const open = openTimelines.has(key);
+  document.querySelectorAll('.uptime-detail, .uptime-scale').forEach((el) => { if (el.dataset.tl === key) el.hidden = !open; });
+  document.querySelectorAll('.uptime-bar').forEach((el) => { if (el.dataset.tl === key) el.setAttribute('aria-expanded', String(open)); });
+}
+
+function renderAccounts(accounts) {
+  accountListEl.innerHTML = '';
+
+  const previousChatSelection = chatAccountSelect.value;
+  // Offene Auto-Chat-Bereiche merken, damit sie nach dem Rendern wieder aufgeklappt sind
+  const openAutoChatPanels = new Set(
+    Array.from(document.querySelectorAll('[id^="autochat-"]'))
+      .filter((el) => el.style.display !== 'none')
+      .map((el) => el.id.slice('autochat-'.length))
+  );
+  chatAccountSelect.innerHTML = '';
+
+  const previousControlSelection = controlAccountSelect.value;
+  controlAccountSelect.innerHTML = '';
+
+  accounts.forEach((acc, index) => {
+    const row = document.createElement('div');
+    row.className = 'account-row';
+
+    const isPrimary = acc.isPrimary;
+    const isBedrock = acc.username.startsWith('.');
+    const canManage = myRole === 'owner' || myRole === 'admin';
+    // Zeitleiste: ganzer Balken = heute 0 bis 24 Uhr, markiert = zu dieser Uhrzeit online
+    const tl = timelineHtml(acc.username, acc.timeline, acc.nowSec, acc.uptimeMs);
+    const autoChatHtml = (acc.autoChat || []).map((a, i) =>
+      `<div class="autochat-item">
+        <span class="text">${escapeHtml(a.text)}</span>
+        <span class="delay-tag">${a.delaySeconds}s</span>
+        <button class="icon-btn ghost" onclick="deleteAutoChat(${jsArg(acc.username)},${i})" title="Entfernen">✕</button>
+      </div>`
+    ).join('');
+
+    // Feste Button-Plaetze: jeder Button steht bei jedem Account an derselben Stelle.
+    // Was fuer einen Account nicht moeglich ist, bleibt ausgegraut stehen statt zu fehlen.
+    const notifyOn = acc.notifyElsewhere !== false;
+    let starBtn = '';
+    let notifyBtn = '';
+    if (canManage) {
+      if (isPrimary) {
+        starBtn = `<button class="icon-btn ghost star-active" disabled title="Ist die aktuelle Chat-Quelle">★</button>`;
+      } else if (isBedrock) {
+        starBtn = `<button class="icon-btn ghost" disabled title="Bedrock-Accounts können keine Chat-Quelle sein">★</button>`;
+      } else {
+        starBtn = `<button class="icon-btn ghost" onclick="makePrimary(${jsArg(acc.username)})" title="Als Chat-Quelle festlegen">★</button>`;
+      }
+      notifyBtn = isBedrock
+        ? `<button class="icon-btn ghost" disabled title="Bei Bedrock-Accounts nicht verfügbar">🔔</button>`
+        : `<button class="icon-btn ghost${notifyOn ? '' : ' notify-off'}" onclick="toggleNotifyElsewhere(${jsArg(acc.username)}, ${notifyOn})" title="${notifyOn ? 'Discord-Meldung bei &quot;anderswo eingeloggt&quot;: AN (klicken zum Ausschalten)' : 'Discord-Meldung bei &quot;anderswo eingeloggt&quot;: AUS (klicken zum Einschalten)'}">${notifyOn ? '🔔' : '🔕'}</button>`;
+    }
+    const statusText = escapeHtml(acc.status || '');
+
+    // Weitere Server dieses Accounts (jede Verbindung mit eigenem Status, Start/Stopp, Stern ...)
+    const conns = acc.connections || [];
+    const connHtml = conns.map((c) => {
+      const cOn = c.notifyElsewhere !== false;
+      const cStatus = escapeHtml(c.status || '');
+      let cStar = '';
+      let cNotify = '';
+      if (canManage) {
+        if (c.isPrimary) cStar = `<button class="icon-btn ghost star-active" disabled title="Ist die Chat-Quelle für diesen Server">★</button>`;
+        else if (isBedrock) cStar = `<button class="icon-btn ghost" disabled title="Bedrock-Accounts können keine Chat-Quelle sein">★</button>`;
+        else cStar = `<button class="icon-btn ghost" onclick="makePrimary(${jsArg(c.key)})" title="Als Chat-Quelle für diesen Server festlegen">★</button>`;
+        cNotify = isBedrock
+          ? `<button class="icon-btn ghost" disabled title="Bei Bedrock-Accounts nicht verfügbar">🔔</button>`
+          : `<button class="icon-btn ghost${cOn ? '' : ' notify-off'}" onclick="toggleNotifyElsewhere(${jsArg(c.key)}, ${cOn})" title="${cOn ? 'Discord-Meldung bei &quot;anderswo eingeloggt&quot;: AN' : 'Discord-Meldung bei &quot;anderswo eingeloggt&quot;: AUS'}">${cOn ? '🔔' : '🔕'}</button>`;
+      }
+      const cAuto = (c.autoChat || []).map((a, i) =>
+        `<div class="autochat-item">
+          <span class="text">${escapeHtml(a.text)}</span>
+          <span class="delay-tag">${escapeHtml(a.delaySeconds)}s</span>
+          <button class="icon-btn ghost" onclick="deleteAutoChat(${jsArg(c.key)},${i})" title="Entfernen">✕</button>
+        </div>`
+      ).join('');
+      const cTl = timelineHtml(c.key, c.timeline, acc.nowSec, c.uptimeMs);
+      return `
+        <div class="conn-row">
+          <div class="conn-head">
+            <span class="conn-server" title="${escapeHtml(c.serverName)}">${escapeHtml(c.serverName)}</span>
+            ${c.isPrimary && !isBedrock ? '<span class="primary-badge">Chat-Quelle</span>' : ''}
+            ${(canManage && (c.autoChat || []).length > 0) ? `<span class="primary-badge" style="background:color-mix(in srgb,var(--status-other-dot) 15%,transparent);color:var(--status-other-text);border-color:color-mix(in srgb,var(--status-other-dot) 35%,transparent)">⏱ ${c.autoChat.length}</span>` : ''}
+            <span class="status ${statusClass(c.status)}" title="${cStatus}"><span class="status-text">${cStatus}</span></span>
+          </div>
+          <div class="conn-tl"><div class="uptime-row">${cTl.bar}<span class="uptime-text">${formatDuration(c.uptimeMs)} heute</span></div>${cTl.detail}</div>
+          <div class="account-buttons">
+            <div class="btn-group">
+              ${cStar}
+              <button class="small" onclick="startAccount(${jsArg(c.key)})">Start</button>
+              <button class="small stop" onclick="stopAccount(${jsArg(c.key)})">Stop</button>
+              <button class="small ghost" onclick="openAccountGui(${jsArg(c.key)})">GUI</button>
+            </div>
+            ${canManage ? `<div class="btn-group">
+              ${cNotify}
+              <button class="icon-btn ghost" onclick="toggleAutoChat(${jsArg(c.key)})" title="Auto-Chat für diesen Server bearbeiten">⚙️</button>
+              <button class="icon-btn ghost" onclick="removeConnection(${jsArg(acc.username)}, ${jsArg(c.server)})" title="Von diesem Server entfernen">✕</button>
+            </div>` : ''}
+          </div>
+          ${canManage ? `<div class="autochat-area" id="autochat-${escapeHtml(c.key)}" style="display:none;">
+            <div class="autochat-list">${cAuto || '<span style="font-size:12px;color:var(--text-sub)">Noch keine Auto-Chat-Aktionen für diesen Server.</span>'}</div>
+            <div class="autochat-add-row">
+              <input class="autochat-text-input" id="autochat-text-${escapeHtml(c.key)}" placeholder='Text oder Befehl, z.B. /afk' />
+              <input class="autochat-delay-input" id="autochat-delay-${escapeHtml(c.key)}" type="number" min="0" placeholder="Sek." />
+              <button class="small" onclick="addAutoChat(${jsArg(c.key)})">+ Hinzufügen</button>
+            </div>
+          </div>` : ''}
+        </div>`;
+    }).join('');
+
+    // "+ Server": nur fuer Owner/Admin und nur, wenn es passende weitere Server gibt
+    const extraServers = serverList.filter((sv) => !sv.isDefault);
+    const freeServers = extraServers.filter((sv) => !conns.some((c) => c.server === sv.id) && (isBedrock ? sv.bedrockPort : sv.javaPort));
+    let connAddHtml = '';
+    if (canManage && extraServers.length > 0) {
+      const typeOff = isBedrock ? !multiServerFlags.bedrock : !multiServerFlags.java;
+      const open = openConnAddPanels.has(acc.username);
+      connAddHtml = `
+        <div class="conn-add-area">
+          <button class="small ghost" onclick="toggleConnAdd(${jsArg(acc.username)})" title="Diesen Account zusätzlich auf einen weiteren Server schicken">${open ? '− Server' : '+ Server'}</button>
+          ${open ? (typeOff
+            ? `<span class="sub">${isBedrock ? 'Bedrock' : 'Java'} auf weiteren Servern ist ausgeschaltet (${isBedrock ? 'MULTI_SERVER_BEDROCK' : 'MULTI_SERVER_JAVA'} in der .env).</span>`
+            : freeServers.length === 0
+              ? `<span class="sub">Kein weiterer passender Server frei.</span>`
+              : `<select id="connadd-select-${escapeHtml(acc.username)}">${freeServers.map((sv) => `<option value="${escapeHtml(sv.id)}">${escapeHtml(sv.name)}</option>`).join('')}</select>
+                 <button class="small" onclick="addConnection(${jsArg(acc.username)})">Hinzufügen und starten</button>`) : ''}
+        </div>`;
+    }
+
+    row.innerHTML = `
+      <div class="account-name-line">
+        <strong title="${escapeHtml(acc.username)}">${escapeHtml(acc.username)}</strong>
+        ${isPrimary ? '<span class="primary-badge">Chat-Quelle</span>' : ''}
+        ${isBedrock ? '<span class="primary-badge" style="background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent) 35%,transparent)">🎮 Bedrock</span>' : ''}
+        ${(canManage && (acc.autoChat || []).length > 0) ? `<span class="primary-badge" style="background:color-mix(in srgb,var(--status-other-dot) 15%,transparent);color:var(--status-other-text);border-color:color-mix(in srgb,var(--status-other-dot) 35%,transparent)">⏱ ${acc.autoChat.length}</span>` : ''}
+        <span class="status ${statusClass(acc.status)}" title="${statusText}"><span class="status-text">${statusText}</span></span>
+      </div>
+      <div class="account-buttons">
+        <div class="btn-group">
+          ${starBtn}
+          <button class="small" onclick="startAccount(${jsArg(acc.username)})">Start</button>
+          <button class="small stop" onclick="stopAccount(${jsArg(acc.username)})">Stop</button>
+          <button class="small ghost" onclick="openAccountGui(${jsArg(acc.username)})">GUI</button>
+        </div>
+        ${canManage ? `<div class="btn-group">
+          <button class="icon-btn ghost" onclick="renameAccountPrompt(${jsArg(acc.username)})" title="Umbenennen">✏️</button>
+          ${notifyBtn}
+          <button class="icon-btn ghost" onclick="toggleAutoChat(${jsArg(acc.username)})" title="Auto-Chat bearbeiten">⚙️</button>
+          <button class="icon-btn ghost" onclick="removeAccount(${jsArg(acc.username)})" title="Entfernen">✕</button>
+        </div>` : ''}
+      </div>
+      <div class="uptime-row">
+        ${tl.bar}
+        <span class="uptime-text">${formatDuration(acc.uptimeMs)} heute</span>
+      </div>
+      ${tl.detail}
+      ${conns.length ? `<div class="conn-list">${connHtml}</div>` : ''}
+      ${connAddHtml}
+      ${canManage ? `<div class="autochat-area" id="autochat-${escapeHtml(acc.username)}" style="display:none;">
+        <div class="autochat-list">${autoChatHtml || '<span style="font-size:12px;color:var(--text-sub)">Noch keine Auto-Chat-Aktionen.</span>'}</div>
+        <div class="autochat-add-row">
+          <input class="autochat-text-input" id="autochat-text-${escapeHtml(acc.username)}" placeholder='Text oder Befehl, z.B. /hide' />
+          <input class="autochat-delay-input" id="autochat-delay-${escapeHtml(acc.username)}" type="number" min="0" placeholder="Sek." />
+          <button class="small" onclick="addAutoChat(${jsArg(acc.username)})">+ Hinzufügen</button>
+        </div>
+      </div>` : ''}
+    `;
+    accountListEl.appendChild(row);
+
+    // Steuerungs-Dropdown: nur Java-Accounts (Bedrock hat keine Ingame-Steuerung),
+    // weitere Server mit Servernamen dahinter
+    if (!isBedrock) {
+      const ctrlOpt = document.createElement('option');
+      ctrlOpt.value = acc.username;
+      ctrlOpt.textContent = acc.username;
+      controlAccountSelect.appendChild(ctrlOpt);
+      conns.forEach((c) => {
+        const o = document.createElement('option');
+        o.value = c.key;
+        o.textContent = `${acc.username} (${c.serverName})`;
+        controlAccountSelect.appendChild(o);
+      });
+    }
+  });
+
+  // Chat-Dropdown: alle Accounts auf dem gerade gezeigten Chat-Server (Bedrock kann senden)
+  fillChatAccountSelect(previousChatSelection);
+  if (Array.from(controlAccountSelect.options).some((o) => o.value === previousControlSelection)) {
+    controlAccountSelect.value = previousControlSelection;
+  }
+  syncInvAccountSelect();
+  openAutoChatPanels.forEach((username) => {
+    const el = document.getElementById('autochat-' + username);
+    if (el) el.style.display = 'block';
+  });
+
+  // Alle Verbindungen zaehlen (ohne weitere Server = genau wie bisher)
+  const flat = [];
+  accounts.forEach((a) => { flat.push(a); (a.connections || []).forEach((c) => flat.push(c)); });
+  updateStatusStrip(accounts);
+  reactCatToStatus(flat);
+}
+
+let lastOnlineCount = null;
+let lastTotalCount = null;
+
+function reactCatToStatus(accounts) {
+  const total = accounts.length;
+  const online = accounts.filter((a) => a.status === 'online').length;
+
+  if (lastOnlineCount === null) {
+    // Erster Ladevorgang, nur Zustand merken, nicht reagieren
+    lastOnlineCount = online;
+    lastTotalCount = total;
+    return;
+  }
+
+  if (total > 0 && online === total && (lastOnlineCount !== online || lastTotalCount !== total)) {
+    catHappy();
+    if (lastOnlineCount < online) launchConfetti();
+  } else if (total > 0 && online === 0 && lastOnlineCount > 0) {
+    catSad();
+  }
+
+  lastOnlineCount = online;
+  lastTotalCount = total;
+}
+
+// Oben unter dem Titel: wie viele online sind - bei mehreren Servern pro Server getrennt,
+// dazu wie viele Accounts es insgesamt gibt
+function updateStatusStrip(accounts) {
+  const wrap = document.getElementById('statusStrips');
+  const groups = new Map([[DEFAULT_SERVER, { online: 0, total: 0 }]]);
+  const count = (sid, status) => {
+    const g = groups.get(sid) || { online: 0, total: 0 };
+    g.total++;
+    if (status === 'online') g.online++;
+    groups.set(sid, g);
+  };
+  accounts.forEach((a) => {
+    count(DEFAULT_SERVER, a.status);
+    (a.connections || []).forEach((c) => count(c.server, c.status));
+  });
+  // Reihenfolge wie in der Serverliste (Hauptserver zuerst)
+  const order = serverList.map((sv) => sv.id);
+  const ids = [...groups.keys()].sort((x, y) => {
+    const ix = order.indexOf(x) === -1 ? 999 : order.indexOf(x);
+    const iy = order.indexOf(y) === -1 ? 999 : order.indexOf(y);
+    return x === DEFAULT_SERVER ? -1 : y === DEFAULT_SERVER ? 1 : ix - iy;
+  });
+  const multi = ids.length > 1;
+  const pill = (sid) => {
+    const g = groups.get(sid);
+    const color = g.online > 0 ? 'var(--status-online-dot)' : 'var(--status-off-dot)';
+    const label = multi ? `<span class="strip-server" title="${escapeHtml(serverName(sid))}">${escapeHtml(serverName(sid))}</span>` : '';
+    return `<span class="status-strip" data-server="${escapeHtml(sid)}"><span class="dot" style="background:${color}"></span>${label}<span class="strip-count">${g.online} / ${g.total} online</span></span>`;
+  };
+  let html = ids.map(pill).join('');
+  if (multi) html += `<span class="status-strip total" title="Accounts insgesamt (ohne doppelte Zählung über mehrere Server)">${accounts.length} ${accounts.length === 1 ? 'Account' : 'Accounts'}</span>`;
+  wrap.innerHTML = html;
+}
+
+function updateChatStatusDisplay() {
+  if (!primaryUsername) {
+    chatPrimaryInfo.textContent = '(kein Account vorhanden)';
+    showChatOff(chatServer === DEFAULT_SERVER ? 'Noch kein Account hinzugefügt.' : 'Auf diesem Server ist noch kein Java-Account.');
+  } else if (!chatActive) {
+    chatPrimaryInfo.textContent = `(${accountPart(primaryUsername)} - offline)`;
+    showChatOff(`Chat ist aus, weil ${keyLabel(primaryUsername)} gerade nicht läuft.`);
+  } else {
+    chatPrimaryInfo.textContent = `(${accountPart(primaryUsername)})`;
+  }
+}
+
+function showChatOff(text) {
+  chatlogEl.innerHTML = `<div class="chat-off">${escapeHtml(text)}</div>`;
+}
+
+let chatHistoryData = []; // gesamter im Browser gesammelter Verlauf (fuer Suche/Export)
+let chatSearchTerm = '';
+const CHAT_HISTORY_CLIENT_LIMIT = 3000;
+
+function renderChatHistory(history) {
+  chatHistoryData = history.slice();
+  redrawChatLog({ toBottom: true });
+}
+
+// ---------- Mitlaufen nur, wenn man unten ist ----------
+let chatUnseen = 0;
+const chatNewBtn = document.getElementById('chatNewBtn');
+function chatAtBottom() {
+  return chatlogEl.scrollHeight - chatlogEl.scrollTop - chatlogEl.clientHeight < 40;
+}
+function updateChatNewBtn() {
+  chatNewBtn.hidden = chatUnseen === 0;
+  chatNewBtn.textContent = `↓ ${chatUnseen === 1 ? '1 neue Nachricht' : `${chatUnseen > 99 ? '99+' : chatUnseen} neue Nachrichten`}`;
+}
+function scrollChatToBottom() {
+  chatlogEl.scrollTop = chatlogEl.scrollHeight;
+  chatUnseen = 0;
+  updateChatNewBtn();
+}
+chatNewBtn.addEventListener('click', scrollChatToBottom);
+chatlogEl.addEventListener('scroll', () => {
+  if (chatUnseen && chatAtBottom()) {
+    chatUnseen = 0;
+    updateChatNewBtn();
+  }
+}, { passive: true });
+
+function redrawChatLog(opts = {}) {
+  // Wer gerade hochgescrollt ist, bleibt an seiner Stelle (z.B. beim Wechsel des Farbschemas)
+  const stick = opts.toBottom || chatAtBottom();
+  const prevTop = chatlogEl.scrollTop;
+  chatlogEl.innerHTML = '';
+  if (!chatActive) {
+    updateChatStatusDisplay();
+    return;
+  }
+
+  const term = chatSearchTerm.trim().toLowerCase();
+  const ofServer = chatHistoryData.filter((m) => msgServer(m) === chatServer);
+  const filtered = term
+    ? ofServer.filter((m) => m.text.toLowerCase().includes(term))
+    : ofServer;
+
+  if (filtered.length === 0) {
+    chatlogEl.innerHTML = term
+      ? '<div class="chat-off">Keine Treffer für diese Suche.</div>'
+      : '<div class="chat-off">Noch keine Nachrichten in den letzten 10 Minuten.</div>';
+    return;
+  }
+  filtered.forEach((m) => appendChatLine(m));
+  if (stick) scrollChatToBottom();
+  else chatlogEl.scrollTop = prevTop;
+}
+
+function addChatLine(msg) {
+  chatHistoryData.push(msg);
+  if (chatHistoryData.length > CHAT_HISTORY_CLIENT_LIMIT) {
+    chatHistoryData = chatHistoryData.slice(-CHAT_HISTORY_CLIENT_LIMIT);
+  }
+  if (msgServer(msg) !== chatServer || !chatActive) return;
+  const term = chatSearchTerm.trim().toLowerCase();
+  if (term && !msg.text.toLowerCase().includes(term)) return;
+  const stick = chatAtBottom();
+  appendChatLine(msg);
+  if (stick) {
+    chatlogEl.scrollTop = chatlogEl.scrollHeight;
+  } else {
+    // hochgescrollt: Stelle behalten, nur Bescheid geben
+    chatUnseen++;
+    updateChatNewBtn();
+  }
+}
+
+// ---------- Chat-Farben wie in Minecraft ----------
+// Farben kommen vom Server als #RRGGBB. Damit alles lesbar bleibt (z.B. Weiss/Gelb im hellen
+// Farbschema, Schwarz/Dunkelblau in den dunklen), wird eine Farbe nur so weit aufgehellt bzw.
+// abgedunkelt, bis sie sich genug vom Hintergrund des Chats abhebt.
+const chatColorCache = new Map();
+let chatBgRgb = null;
+function hexToRgb(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+function relLum(rgb) {
+  const [r, g, b] = rgb.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrastOf(a, b) {
+  const la = relLum(a); const lb = relLum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+function currentChatBg() {
+  if (!chatBgRgb) {
+    const m = getComputedStyle(chatlogEl).backgroundColor.match(/\d+(\.\d+)?/g);
+    chatBgRgb = m && m.length >= 3 ? m.slice(0, 3).map(Number) : [11, 12, 17];
+  }
+  return chatBgRgb;
+}
+function readableChatColor(hex) {
+  if (chatColorCache.has(hex)) return chatColorCache.get(hex);
+  const bg = currentChatBg();
+  const target = relLum(bg) < 0.4 ? [255, 255, 255] : [0, 0, 0];
+  let rgb = hexToRgb(hex);
+  for (let i = 0; i < 12 && contrastOf(rgb, bg) < 3.2; i++) {
+    rgb = rgb.map((v, k) => Math.round(v + (target[k] - v) * 0.18));
+  }
+  const out = `rgb(${rgb.join(',')})`;
+  chatColorCache.set(hex, out);
+  return out;
+}
+function chatTextHtml(msg) {
+  if (!Array.isArray(msg.segs) || msg.segs.length === 0) return escapeHtml(msg.text);
+  return msg.segs.map((x) => {
+    const css = [];
+    if (typeof x.c === 'string' && /^#[0-9A-Fa-f]{6}$/.test(x.c)) css.push(`color:${readableChatColor(x.c.toUpperCase())}`);
+    if (x.b) css.push('font-weight:700');
+    if (x.i) css.push('font-style:italic');
+    const deco = [x.u ? 'underline' : '', x.s ? 'line-through' : ''].filter(Boolean).join(' ');
+    if (deco) css.push(`text-decoration:${deco}`);
+    const t = escapeHtml(x.t);
+    return css.length ? `<span style="${css.join(';')}">${t}</span>` : t;
+  }).join('');
+}
+// Farbschema gewechselt -> Farben neu an den Hintergrund anpassen
+document.getElementById('themeSelect').addEventListener('change', () => {
+  chatBgRgb = null;
+  chatColorCache.clear();
+  if (chatActive) redrawChatLog();
+});
+
+function appendChatLine(msg) {
+  const line = document.createElement('div');
+  line.className = 'chat-line';
+  const time = new Date(msg.ts).toLocaleTimeString();
+  line.innerHTML = `<span class="chat-user">[${time}]</span> ${chatTextHtml(msg)}`;
+  chatlogEl.appendChild(line);
+}
+
+document.getElementById('chatSearch').addEventListener('input', (e) => {
+  chatSearchTerm = e.target.value;
+  redrawChatLog({ toBottom: true });
+});
+
+document.getElementById('exportChatBtn').addEventListener('click', () => {
+  const ofServer = chatHistoryData.filter((m) => msgServer(m) === chatServer);
+  if (ofServer.length === 0) return;
+  const lines = ofServer.map((m) => `[${new Date(m.ts).toLocaleString()}] ${m.text}`);
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `chat-verlauf-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+// Text sicher in HTML einsetzen - auch in Attribute (deshalb auch " und ')
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+// Wert sicher als Argument in onclick="..." einsetzen
+function jsArg(v) {
+  return escapeHtml(JSON.stringify(String(v ?? '')));
+}
+
+function showMsaBox(data) {
+  let box = msaBoxes[data.username];
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'msa-box';
+    msaContainer.appendChild(box);
+    msaBoxes[data.username] = box;
+  }
+  box.innerHTML = `
+    <div><strong>Microsoft-Login nötig für ${escapeHtml(data.label || data.username)}</strong></div>
+    <div><a href="${escapeHtml(data.directUri || data.verificationUri)}" target="_blank" rel="noopener"><strong>👉 Hier klicken und anmelden</strong></a> – der Code ist im Link schon eingetragen.</div>
+    <div>Falls doch nach einem Code gefragt wird (auf <a href="${escapeHtml(data.verificationUri)}" target="_blank" rel="noopener">${escapeHtml(data.verificationUri)}</a>):</div>
+    <div class="msa-code">${escapeHtml(data.userCode)}</div>
+  `;
+}
+
+function removeMsaBox(username) {
+  const box = msaBoxes[username];
+  if (box) {
+    box.remove();
+    delete msaBoxes[username];
+  }
+}
+
+// ---------- Zahlungen ----------
+let paymentsList = [];
+let paymentSort = { key: 'timestamp', dir: -1 };
+let paymentGrouped = false;
+
+function openPayments() {
+  document.querySelector('.layout').hidden = true;
+  document.getElementById('paymentsView').hidden = false;
+  loadPayments();
+}
+function closePayments() {
+  document.getElementById('paymentsView').hidden = true;
+  document.querySelector('.layout').hidden = false;
+}
+async function loadPayments() {
+  const res = await fetch('/api/payments');
+  if (!res.ok) return;
+  const data = await res.json();
+  paymentsList = Array.isArray(data.payments) ? data.payments : [];
+  const recipient = document.getElementById('paymentRecipient');
+  const selected = recipient.value;
+  const names = [...new Set(paymentsList.map((p) => p.recipientAccount?.managerName).filter(Boolean))].sort();
+  recipient.innerHTML = '<option value="">Alle Empfänger</option>' + names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  recipient.value = names.includes(selected) ? selected : '';
+  renderPayments();
+}
+function filteredPayments() {
+  const period = document.getElementById('paymentPeriod').value;
+  const recipient = document.getElementById('paymentRecipient').value;
+  const sender = document.getElementById('paymentSender').value.trim().toLowerCase();
+  const search = document.getElementById('paymentSearch').value.trim().toLowerCase();
+  const now = Date.now();
+  const cut = period === 'today'
+    ? new Date().setHours(0, 0, 0, 0)
+    : period === 'all' ? 0 : now - Number(period) * 24 * 60 * 60 * 1000;
+  return paymentsList.filter((p) => {
+    if (p.timestamp < cut) return false;
+    if (recipient && p.recipientAccount?.managerName !== recipient) return false;
+    if (sender && !String(p.sender || '').toLowerCase().includes(sender)) return false;
+    if (search) {
+      const hay = `${p.sender} ${p.recipientAccount?.managerName} ${p.recipientAccount?.minecraftName} ${p.originalText}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+}
+function formatPaymentAmount(value) {
+  return Number(value || 0).toLocaleString('de-DE', { maximumFractionDigits: 6 });
+}
+function renderPayments() {
+  const rows = document.getElementById('paymentRows');
+  rows.textContent = '';
+  const list = filteredPayments();
+  const senderCounts = new Map();
+  list.forEach((p) => {
+    const sender = p.sender || '';
+    senderCounts.set(sender, (senderCounts.get(sender) || 0) + 1);
+  });
+  list.sort((a, b) => {
+    let av, bv;
+    if (paymentSort.key === 'recipient') { av = a.recipientAccount?.managerName || ''; bv = b.recipientAccount?.managerName || ''; }
+    else if (paymentSort.key === 'sender') { av = a.sender || ''; bv = b.sender || ''; }
+    else if (paymentSort.key === 'amount') { av = a.amount || 0; bv = b.amount || 0; }
+    else { av = a.timestamp || 0; bv = b.timestamp || 0; }
+    if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * paymentSort.dir;
+    return String(av).localeCompare(String(bv), 'de') * paymentSort.dir;
+  });
+  const total = list.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  document.getElementById('paymentSummary').textContent = `Gesamtsumme: ${formatPaymentAmount(total)} | Einträge: ${list.length}`;
+  if (paymentGrouped) {
+    const groups = new Map();
+    list.forEach((p) => {
+      const account = p.recipientAccount?.managerName || '';
+      const sender = p.sender || '';
+      const key = `${account}\n${sender}`;
+      const g = groups.get(key) || { account, sender, total: 0, count: 0 };
+      g.total += Number(p.amount || 0); g.count++;
+      groups.set(key, g);
+    });
+    Array.from(groups.values()).sort((a, b) => a.account.localeCompare(b.account, 'de') || a.sender.localeCompare(b.sender, 'de')).forEach((g) => {
+      const tr = document.createElement('tr');
+      tr.className = 'group-row';
+      const cells = ['—', g.account, g.sender, `${formatPaymentAmount(g.total)} (${g.count})`, ''];
+      for (let i = 0; i < 5; i++) { const td = document.createElement('td'); td.textContent = cells[i]; tr.appendChild(td); }
+      rows.appendChild(tr);
+    });
+  } else {
+    list.forEach((p) => {
+      const tr = document.createElement('tr');
+      const values = [
+        new Date(p.timestamp).toLocaleString('de-DE'),
+        `${p.recipientAccount?.managerName || ''}${p.recipientAccount?.minecraftName ? ` (${p.recipientAccount.minecraftName})` : ''}`,
+        `${p.sender || ''} · ${senderCounts.get(p.sender || '') || 0} ${(senderCounts.get(p.sender || '') || 0) === 1 ? 'Zahlung' : 'Zahlungen'}`,
+        formatPaymentAmount(p.amount),
+        p.originalText || ''
+      ];
+      values.forEach((value) => { const td = document.createElement('td'); td.textContent = value; tr.appendChild(td); });
+      rows.appendChild(tr);
+    });
+  }
+}
+function exportPaymentsCsv() {
+  const list = filteredPayments();
+  const escapeCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Zeit','Empfangender Account','Minecraft-Name','Absender','Betrag','Originaltext']];
+  list.forEach((p) => lines.push([new Date(p.timestamp).toISOString(), p.recipientAccount?.managerName || '', p.recipientAccount?.minecraftName || '', p.sender || '', p.amount || 0, p.originalText || '']));
+  const csv = lines.map((row) => row.map(escapeCsv).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'payments.csv'; a.click(); URL.revokeObjectURL(url);
+}
+
+document.getElementById('paymentsNavBtn').addEventListener('click', openPayments);
+document.getElementById('paymentsBackBtn').addEventListener('click', closePayments);
+document.getElementById('paymentPeriod').addEventListener('change', renderPayments);
+document.getElementById('paymentRecipient').addEventListener('change', renderPayments);
+document.getElementById('paymentSender').addEventListener('input', renderPayments);
+document.getElementById('paymentSearch').addEventListener('input', renderPayments);
+document.getElementById('paymentCsvBtn').addEventListener('click', exportPaymentsCsv);
+document.getElementById('paymentGroupBtn').addEventListener('click', () => { paymentGrouped = !paymentGrouped; document.getElementById('paymentGroupBtn').textContent = paymentGrouped ? 'Einzelliste' : 'Gruppenansicht'; renderPayments(); });
+document.querySelectorAll('[data-payment-sort]').forEach((th) => th.addEventListener('click', () => {
+  const key = th.dataset.paymentSort;
+  paymentSort.dir = paymentSort.key === key ? -paymentSort.dir : 1;
+  paymentSort.key = key; renderPayments();
+}));
+
+// ---------- Socket-Events ----------
+let lastAccountsList = [];
+socket.on('accounts', (list) => {
+  lastAccountsList = list;
+  renderAccounts(list);
+});
+socket.on('payments-changed', () => {
+  if (!document.getElementById('paymentsView').hidden) loadPayments();
+});
+
+function takeChatStatus(data) {
+  chatStatusByServer = data.servers || { [DEFAULT_SERVER]: { primary: data.primary, active: data.active } };
+  if (!chatStatusByServer[DEFAULT_SERVER]) chatStatusByServer[DEFAULT_SERVER] = { primary: data.primary, active: data.active };
+  const wasActive = chatActive;
+  applyChatStatus();
+  updateChatServerSelect();
+  return wasActive;
+}
+
+socket.on('chat-status', (data) => {
+  const wasActive = takeChatStatus(data);
+  if (wasActive !== chatActive && chatActive) redrawChatLog({ toBottom: true });
+  else updateChatStatusDisplay();
+});
+
+socket.on('chat-state', (data) => {
+  takeChatStatus(data);
+  renderChatHistory(data.history);
+});
+
+socket.on('chat', (msg) => {
+  addChatLine(msg);
+});
+
+socket.on('servers-changed', () => loadServerList());
+loadServerList();
+
+socket.on('msa-code', showMsaBox);
+socket.on('msa-code-clear', (data) => removeMsaBox(data.username));
+
+// ---------- Ingame-Steuerung ----------
+function getControlUsername() {
+  return controlAccountSelect.value;
+}
+
+async function sendMove(direction, pressed) {
+  const username = getControlUsername();
+  if (!username) return;
+  try {
+    await fetch('/api/control/' + encodeURIComponent(username) + '/move', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ direction, state: pressed }),
+    });
+  } catch (e) {
+    // still, kein Blockieren der UI bei kurzen Netzwerkhakeln
+  }
+}
+
+function wireHoldButton(btnId, direction) {
+  const btn = document.getElementById(btnId);
+  const press = (e) => {
+    e.preventDefault();
+    sendMove(direction, true);
+  };
+  const release = (e) => {
+    e.preventDefault();
+    sendMove(direction, false);
+  };
+  btn.addEventListener('mousedown', press);
+  btn.addEventListener('touchstart', press, { passive: false });
+  btn.addEventListener('mouseup', release);
+  btn.addEventListener('mouseleave', release);
+  btn.addEventListener('touchend', release);
+  btn.addEventListener('touchcancel', release);
+}
+
+wireHoldButton('ctrlForward', 'forward');
+wireHoldButton('ctrlBack', 'back');
+wireHoldButton('ctrlLeft', 'left');
+wireHoldButton('ctrlRight', 'right');
+wireHoldButton('ctrlJump', 'jump');
+
+let sneakActive = false;
+document.getElementById('ctrlSneak').addEventListener('click', () => {
+  sneakActive = !sneakActive;
+  document.getElementById('ctrlSneak').classList.toggle('active', sneakActive);
+  sendMove('sneak', sneakActive);
+});
+
+document.getElementById('ctrlDismount').addEventListener('click', async () => {
+  const username = getControlUsername();
+  if (!username) return;
+  await fetch('/api/control/' + encodeURIComponent(username) + '/dismount', { method: 'POST' });
+});
+
+document.getElementById('ctrlLeftclick').addEventListener('click', async () => {
+  const username = getControlUsername();
+  if (!username) return;
+  await fetch('/api/control/' + encodeURIComponent(username) + '/leftclick', { method: 'POST' });
+});
+
+// Rechtsklick wie im Spiel: gedrueckt halten benutzt das Item in der Hand (Essen, Trinken, Bogen,
+// Schild), loslassen beendet es. Steht ein Boot/Tier in der Naehe, wird eingestiegen.
+(() => {
+  const btn = document.getElementById('ctrlRightclick');
+  let held = null; // Account, fuer den gerade gedrueckt wird
+  const press = (e) => {
+    e.preventDefault();
+    const username = getControlUsername();
+    if (!username || held) return;
+    held = username;
+    btn.classList.add('active');
+    fetch('/api/control/' + encodeURIComponent(username) + '/rightclick', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hold: true }),
+    }).catch(() => {});
+  };
+  const release = (e) => {
+    if (e) e.preventDefault();
+    if (!held) return;
+    const username = held;
+    held = null;
+    btn.classList.remove('active');
+    fetch('/api/control/' + encodeURIComponent(username) + '/rightclick-release', { method: 'POST' })
+      .then(() => setTimeout(() => loadInventory(true), 300)).catch(() => {});
+  };
+  btn.addEventListener('mousedown', press);
+  btn.addEventListener('touchstart', press, { passive: false });
+  btn.addEventListener('mouseup', release);
+  btn.addEventListener('mouseleave', release);
+  btn.addEventListener('touchend', release);
+  btn.addEventListener('touchcancel', release);
+})();
+
+function openAccountGui(username) {
+  closePayments();
+  if (invAccountSelect) invAccountSelect.value = username;
+  document.getElementById('invCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (typeof syncInvAccountSelect === 'function') syncInvAccountSelect();
+  if (typeof loadInventory === 'function') loadInventory(true);
+}
+
+async function sendGuiCommand() {
+  const username = invAccountSelect && invAccountSelect.value;
+  const command = document.getElementById('guiCommandInput').value.trim();
+  if (!username || !command) return;
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, message: command })
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    showMessage(data.error || 'Befehl konnte nicht gesendet werden');
+  } else {
+    document.getElementById('guiCommandInput').value = '';
+    setTimeout(() => loadInventory(true), 500);
+  }
+}
+document.getElementById('guiCommandBtn').addEventListener('click', sendGuiCommand);
+document.getElementById('guiCommandInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendGuiCommand();
+});
+socket.on('gui-update', (data) => {
+  if (data && invAccountSelect && invAccountSelect.value === data.account && typeof loadInventory === 'function') {
+    setTimeout(() => loadInventory(true), 100);
+  }
+});
+
+// ---------- Inventar ----------
+// Plaetze wie im Spiel: 0 Ergebnis, 1-4 Handwerk 2x2, 5-8 Ruestung, 9-35 Inventar,
+// 36-44 Schnellleiste, 45 Zweithand
+const invAccountSelect = document.getElementById('invAccountSelect');
+const invStatus = document.getElementById('invStatus');
+const invBody = document.getElementById('invBody');
+const invDetail = document.getElementById('invDetail');
+const invRecipesEl = document.getElementById('invRecipes');
+const invRecipeFilter = document.getElementById('invRecipeFilter');
+const vehicleHint = document.getElementById('vehicleHint');
+let invData = null;
+let invRaw = '';
+let invSelected = null;
+let invCursorTarget = null; // Touch: Platz, auf den das Item an der Maus soll
+let invDragFrom = null;
+let invTimer = null;
+let invBusy = false;
+let invRecipes = null;
+const iconMissing = new Set();
+const EQUIP_PLACEHOLDER = { 5: '🪖', 6: '👕', 7: '👖', 8: '🥾', 45: '🛡️' };
+const EQUIP_LABEL = { 5: 'Kopf', 6: 'Brust', 7: 'Beine', 8: 'Füße', 45: 'Zweithand' };
+
+// Eigenes Symbol, wenn es kein echtes Bild gibt
+function itemSymbol(n) {
+  const rules = [
+    [/netherite_sword|_sword$/, '🗡️'], [/_pickaxe$/, '⛏️'], [/_axe$/, '🪓'], [/_shovel$|_hoe$/, '🔨'],
+    [/^bow$|crossbow/, '🏹'], [/trident/, '🔱'], [/^shield$/, '🛡️'], [/_helmet$|turtle_helmet/, '🪖'],
+    [/_chestplate$/, '👕'], [/_leggings$/, '👖'], [/_boots$/, '🥾'], [/elytra/, '🪽'], [/fishing_rod/, '🎣'],
+    [/potion/, '🧪'], [/experience_bottle/, '✨'], [/glass_bottle|honey_bottle/, '🍶'], [/enchanted_book/, '📘'],
+    [/book/, '📕'], [/map$/, '🗺️'], [/compass/, '🧭'], [/clock/, '🕰️'], [/bucket/, '🪣'], [/golden_apple/, '🍏'],
+    [/apple/, '🍎'], [/bread/, '🍞'], [/carrot/, '🥕'], [/potato/, '🥔'], [/beef|porkchop|mutton|chicken|rabbit/, '🍖'],
+    [/cod|salmon|fish/, '🐟'], [/cookie/, '🍪'], [/cake|pie/, '🎂'], [/melon/, '🍉'], [/sweet_berries|glow_berries/, '🍒'],
+    [/diamond/, '💎'], [/emerald/, '💚'], [/netherite/, '🟫'], [/gold/, '🟨'], [/iron/, '⬜'], [/copper/, '🟧'],
+    [/coal|charcoal/, '⚫'], [/redstone/, '🔴'], [/lapis/, '🔵'], [/quartz|amethyst/, '🔮'], [/egg/, '🥚'],
+    [/arrow/, '➶'], [/torch|lantern|candle/, '🕯️'], [/_bed$/, '🛏️'], [/boat$|_raft$/, '🛶'], [/crafting_table|furnace|smoker|anvil|smithing|loom|grindstone|stonecutter/, '🛠️'], [/minecart/, '🛒'],
+    [/string/, '🧵'], [/feather/, '🪶'], [/bone/, '🦴'], [/gunpowder|tnt/, '🧨'], [/ender_pearl|ender_eye/, '🧿'],
+    [/totem/, '🗿'], [/shulker_box|chest|barrel/, '📦'], [/firework/, '🎆'], [/sapling|leaves|vine|grass|fern/, '🌱'],
+    [/flower|tulip|rose|poppy|dandelion|orchid|daisy|lilac|peony|allium/, '🌸'], [/seeds|wheat|hay/, '🌾'],
+    [/log|wood|planks|stick|stem|hyphae/, '🪵'], [/glass/, '🪟'], [/wool|carpet/, '🧶'], [/brick|terracotta|concrete/, '🧱'],
+    [/door|trapdoor|gate/, '🚪'], [/sign/, '🪧'], [/rail/, '🛤️'], [/music_disc/, '💿'], [/dye/, '🎨'],
+    [/spawn_egg/, '🥚'], [/slime|honey/, '🟩'], [/snowball|snow|ice/, '❄️'], [/water|lava/, '💧'],
+  ];
+  for (const [re, sym] of rules) if (re.test(n)) return sym;
+  return '▪️';
+}
+
+// Bild (oder Symbol), Anzahl und Haltbarkeit eines Items
+function slotInner(it) {
+  if (!it) return '';
+  const useImg = invData && invData.icons && !iconMissing.has(it.name);
+  let inner = useImg
+    ? `<img src="/item-icons/${encodeURIComponent(it.name)}?v=${encodeURIComponent(invData.icons)}" alt="" data-name="${escapeHtml(it.name)}" loading="lazy" onerror="invIconFail(this)" />`
+    : `<span class="sym">${itemSymbol(it.name)}</span>`;
+  if (it.count > 1) inner += `<span class="cnt">${escapeHtml(it.count)}</span>`;
+  if (it.durability && it.durability.left < it.durability.max) {
+    const pct = Math.max(0, Math.min(100, Math.round((it.durability.left / it.durability.max) * 100)));
+    const hue = Math.round(pct * 1.2);
+    inner += `<span class="dur"><i style="width:${pct}%;background:hsl(${hue},85%,50%)"></i></span>`;
+  }
+  return inner;
+}
+
+function slotHtml(it, slot) {
+  const cls = ['slot'];
+  if (invSelected === slot || invCursorTarget === slot) cls.push('selected');
+  if (invData && slot === 36 + invData.quickBar) cls.push('held');
+  if (it && ((it.enchants && it.enchants.length) || it.glint)) cls.push('ench');
+  let inner = '';
+  if (it) {
+    inner = slotInner(it);
+  } else if (EQUIP_PLACEHOLDER[slot]) {
+    inner = `<span class="ph">${EQUIP_PLACEHOLDER[slot]}</span>`;
+  }
+  if (slot >= 36 && slot <= 44) inner += `<span class="hb-num">${slot - 35}</span>`;
+  const title = it
+    ? `${it.custom ? `„${it.custom}“ – ` : ''}${it.label}${it.count > 1 ? ` (${it.count})` : ''}` +
+      (it.enchants && it.enchants.length ? `\n${it.enchants.map((e) => e.label || e.name).join('\n')}` : '')
+    : (EQUIP_LABEL[slot] || (slot >= 36 && slot <= 44 ? `Schnellleiste ${slot - 35} – klicken, um ihn in die Hand zu nehmen` : ''));
+  const drag = it && !(invData && invData.cursor);
+  return `<div class="${cls.join(' ')}" data-slot="${slot}" draggable="${drag ? 'true' : 'false'}" title="${escapeHtml(title)}">${inner}</div>`;
+}
+
+// Kein Bild fuer dieses Item -> eigenes Symbol (und nicht nochmal nachfragen)
+function invIconFail(img) {
+  const name = img.dataset.name || '';
+  iconMissing.add(name);
+  img.replaceWith(Object.assign(document.createElement('span'), { className: 'sym', textContent: itemSymbol(name) }));
+}
+
+function renderInventory() {
+  if (!invData) return;
+  const win = invData.window;
+  document.getElementById('invWindow').hidden = !win;
+  document.getElementById('invNormal').hidden = !!win;
+  if (win) renderWindow(win);
+  else renderInvSlots();
+  renderVehicleHint();
+}
+
+function renderInvSlots() {
+  const s = invData.slots;
+  document.getElementById('invEquip').innerHTML = [5, 6, 7, 8, 45].map((i) => slotHtml(s[i], i)).join('');
+  document.getElementById('invCraftGrid').innerHTML = [1, 2, 3, 4].map((i) => slotHtml(s[i], i)).join('');
+  document.getElementById('invCraftResult').innerHTML = slotHtml(s[0], 0);
+  let main = '';
+  for (let i = 9; i <= 35; i++) main += slotHtml(s[i], i);
+  document.getElementById('invMain').innerHTML = main;
+  let hot = '';
+  for (let i = 36; i <= 44; i++) hot += slotHtml(s[i], i);
+  document.getElementById('invHotbar').innerHTML = hot;
+  const stats = [];
+  if (invData.health !== null) stats.push(`❤️ ${escapeHtml(invData.health)} / 20`);
+  if (invData.food !== null) stats.push(`🍗 ${escapeHtml(invData.food)} / 20`);
+  let statsHtml = stats.map((x) => `<span>${x}</span>`).join('');
+  // Schnell-Knopf: Essen in der Hand
+  const heldSlot = 36 + invData.quickBar;
+  const heldItem = s[heldSlot];
+  if (heldItem && heldItem.edible) {
+    statsHtml += `<button class="small" style="margin-top:4px" onclick="invEat(${heldSlot})" title="${escapeHtml(heldItem.label)}">${/potion|bottle|milk/.test(heldItem.name) ? 'Trinken' : 'Essen'}</button>`;
+  }
+  document.getElementById('invStats').innerHTML = statsHtml;
+  const c = invData.cursor;
+  document.getElementById('invCursor').innerHTML = c
+    ? `<span class="slot">${slotInner(c)}</span><span class="c-text">Auf der Maus: <b>${escapeHtml(c.count)}× ${escapeHtml(c.custom ? `„${c.custom}“` : c.label)}</b> – Linksklick legt alles ab, Rechtsklick eins</span><button class="small" onclick="invCursorBack()">Zurücklegen</button><button class="small ghost" onclick="invCursorDrop()">Wegwerfen</button>`
+    : '';
+  renderInvDetail();
+}
+
+// Hinweis in der Bewegung
+function renderVehicleHint() {
+  if (invData.inBoat) {
+    vehicleHint.hidden = false;
+    vehicleHint.textContent = '🛶 Im Boot: W/S fahren, A/D lenken – „Absteigen“ zum Aussteigen';
+  } else if (invData.vehicle) {
+    vehicleHint.hidden = false;
+    vehicleHint.textContent = `Sitzt auf: ${invData.vehicle} – lenken geht nur im Boot`;
+  } else {
+    vehicleHint.hidden = true;
+  }
+}
+
+function renderInvDetail() {
+  // Item an der Maus (Touch): Platz gewählt -> wie ablegen?
+  if (invData && invData.cursor && invCursorTarget !== null) {
+    const tgt = invData.slots[invCursorTarget];
+    invDetail.innerHTML = `
+      <div class="d-name">${tgt ? `${escapeHtml(tgt.label)}${tgt.count > 1 ? ` <small>· ${escapeHtml(tgt.count)} Stück</small>` : ''}` : 'Leerer Platz'}</div>
+      <div class="d-actions">
+        <button class="small" onclick="invClick(${Number(invCursorTarget)}, 0)">${tgt ? 'Linksklick' : 'Alles ablegen'}</button>
+        <button class="small" onclick="invClick(${Number(invCursorTarget)}, 1)">${tgt ? 'Rechtsklick' : 'Eins ablegen'}</button>
+        <button class="small ghost" onclick="invCursorTarget = null; renderInventory()">Abbrechen</button>
+      </div>
+      <div class="d-help">${tgt ? 'Linksklick: tauschen oder dazulegen · Rechtsklick: eins dazulegen' : 'Linksklick legt den ganzen Stapel ab, Rechtsklick nur eins.'}</div>`;
+    return;
+  }
+  const it = invSelected !== null && invData ? invData.slots[invSelected] : null;
+  if (!it) { invDetail.innerHTML = ''; return; }
+  const sub = [];
+  if (it.count > 1) sub.push(`${it.count} Stück`);
+  if (it.durability) sub.push(`Haltbarkeit ${it.durability.left} / ${it.durability.max}`);
+  const isHot = invSelected >= 36 && invSelected <= 44;
+  const actions = [];
+  if (it.edible && invSelected !== 0 && invSelected !== 45) {
+    actions.push(`<button class="small" onclick="invEat(${invSelected})">${/potion|bottle|milk/.test(it.name) ? 'Trinken' : 'Essen'}</button>`);
+  }
+  if (isHot && invSelected !== 36 + invData.quickBar) actions.push(`<button class="small" onclick="invHold(${invSelected})">In die Hand</button>`);
+  if (it.count > 1) actions.push(`<button class="small" onclick="invClick(${invSelected}, 1)" title="Wie Rechtsklick im Spiel: die Hälfte hängt dann an der Maus">Hälfte nehmen</button>`);
+  if (invSelected !== 0) {
+    actions.push(`<button class="small ghost" onclick="invDrop(${invSelected}, false)">1 droppen</button>`);
+    if (it.count > 1) actions.push(`<button class="small ghost stop" onclick="invDrop(${invSelected}, true)">Alle ${escapeHtml(it.count)} droppen</button>`);
+  }
+  actions.push(`<button class="small ghost" onclick="invSelect(null)">Abwählen</button>`);
+  invDetail.innerHTML = `
+    <div class="d-name">${it.custom ? `„${escapeHtml(it.custom)}“ – ` : ''}${escapeHtml(it.label)}</div>
+    ${it.enchants && it.enchants.length ? `<div class="d-ench">${it.enchants.map((e) => `<span class="${/curse/.test(e.name) ? 'curse' : ''}">${escapeHtml(e.label || e.name)}</span>`).join('')}</div>` : ''}
+    <div class="d-sub">${escapeHtml(sub.join(' · ') || ' ')}${invSelected === 0 ? ' · Ergebnis: auf einen Platz klicken, um es zu nehmen' : ' · Zum Verschieben auf einen anderen Platz klicken oder ziehen'}</div>
+    <div class="d-actions">${actions.join('')}</div>`;
+}
+
+function invSelect(slot) {
+  invSelected = slot;
+  if (invData) renderInventory();
+}
+
+async function invPost(path, body) {
+  const key = invAccountSelect.value;
+  if (!key) return null;
+  invBusy = true;
+  try {
+    const res = await fetch('/api/inventory/' + encodeURIComponent(key) + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { showMessage(data.error || 'Das hat nicht geklappt'); return null; }
+    return data;
+  } finally {
+    invBusy = false;
+    loadInventory(true);
+  }
+}
+async function invMove(from, to) {
+  invSelected = null;
+  await invPost('/move', { from, to });
+}
+async function invDrop(slot, all) {
+  const it = invData && invData.slots[slot];
+  if (!it) return;
+  if (all || it.enchants.length || it.custom) {
+    const ok = await showConfirm(`${all ? `Alle ${it.count}` : '1'} × ${it.label}${it.custom ? ` „${it.custom}“` : ''} droppen?`, { title: 'Item droppen', okLabel: 'Droppen', danger: true });
+    if (!ok) return;
+  }
+  invSelected = null;
+  await invPost('/drop', { slot, all });
+}
+async function invHold(slot) {
+  await invPost('/hold', { slot });
+}
+async function invEat(slot) {
+  const it = invData && invData.slots[slot];
+  invSelected = null;
+  invStatus.textContent = `${it ? it.label : 'Item'}: wird gegessen…`;
+  await invPost('/eat', { slot });
+  invStatus.textContent = '';
+}
+
+// Klick wie im Spiel (Rechtsklick = halber Stapel an die Maus; mit Item an der Maus: ablegen)
+async function invClick(slot, button) {
+  invSelected = null;
+  invCursorTarget = null;
+  await invPost('/click', { slot, button });
+}
+async function invCursorBack() {
+  invCursorTarget = null;
+  await invPost('/cursor-back', {});
+}
+async function invCursorDrop() {
+  const c = invData && invData.cursor;
+  if (!c) return;
+  const ok = await showConfirm(`${c.count} × ${c.label}${c.custom ? ` „${c.custom}“` : ''} wegwerfen?`, { title: 'Item wegwerfen', okLabel: 'Wegwerfen', danger: true });
+  if (ok) invClick(-999, 0);
+}
+// ---------- Maus oder Finger? ----------
+// Mit der Maus wird direkt geklickt, mit dem Finger erst ausgewählt (Name/Beschreibung lesen) und
+// dann per Knopf geklickt. Das Klick-Ereignis selbst ist dafür unzuverlässig (Safari auf iPhone/
+// iPad meldet nach einem Tippen teils "mouse") - deshalb zählt, womit zuletzt wirklich gedrückt
+// wurde: Berührung (touchstart, pointerdown "touch"/"pen") oder echte Maus (ohne Berührung davor).
+const PRIMARY_TOUCH = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+let lastInput = PRIMARY_TOUCH ? 'touch' : 'mouse';
+let lastTouchAt = 0;
+(() => {
+  const opt = { capture: true, passive: true };
+  const touched = () => { lastInput = 'touch'; lastTouchAt = Date.now(); };
+  document.addEventListener('touchstart', touched, opt);
+  document.addEventListener('pointerdown', (e) => {
+    const t = e.pointerType || '';
+    if (t === 'touch' || t === 'pen') touched();
+    else if (t === 'mouse' && Date.now() - lastTouchAt > 1000) lastInput = 'mouse';
+  }, opt);
+  // echte Maus bewegt (nicht die Ersatz-Ereignisse kurz nach einer Berührung)
+  document.addEventListener('mousemove', () => { if (Date.now() - lastTouchAt > 1000 && !PRIMARY_TOUCH) lastInput = 'mouse'; }, opt);
+})();
+function touchInput() {
+  return lastInput === 'touch' || Date.now() - lastTouchAt < 1000;
+}
+
+invBody.addEventListener('contextmenu', (e) => {
+  const el = e.target.closest('#invNormal .slot[data-slot]');
+  if (!el || !invData || invData.window) return;
+  const slot = Number(el.dataset.slot);
+  if (!(slot >= 0)) return;
+  e.preventDefault();
+  if (invBusy) return;
+  if (!touchInput()) invClick(slot, 1); // Rechtsklick wie im Spiel
+  else if (invData.cursor) { invCursorTarget = slot; renderInventory(); } // langes Drücken am Handy
+  else if (invData.slots[slot]) invSelect(slot);
+});
+invBody.addEventListener('click', (e) => {
+  const el = e.target.closest('.slot[data-slot]');
+  if (!el || !invData || invBusy) return;
+  const slot = Number(el.dataset.slot);
+  if (!(slot >= 0)) return; // Bild in der Rezeptliste
+  if (invData.cursor) {
+    // Item hängt an der Maus: mit der Maus direkt ablegen, am Handy erst fragen wie
+    if (!touchInput()) invClick(slot, 0);
+    else { invCursorTarget = invCursorTarget === slot ? null : slot; renderInventory(); }
+    return;
+  }
+  if (invSelected === null) {
+    if (invData.slots[slot]) invSelect(slot);
+    else if (slot >= 36 && slot <= 44 && slot !== 36 + invData.quickBar) invHold(slot); // leere Hand
+  } else if (invSelected === slot) {
+    invSelect(null);
+  } else if (slot !== 0) {
+    invMove(invSelected, slot);
+  }
+});
+invBody.addEventListener('dragstart', (e) => {
+  const el = e.target.closest('.slot[data-slot]');
+  if (!el || !(Number(el.dataset.slot) >= 0)) return;
+  invDragFrom = Number(el.dataset.slot);
+  e.dataTransfer.effectAllowed = 'move';
+  try { e.dataTransfer.setData('text/plain', String(invDragFrom)); } catch (err) { /* egal */ }
+});
+invBody.addEventListener('dragover', (e) => {
+  const el = e.target.closest('.slot[data-slot]');
+  if (!el || invDragFrom === null || !(Number(el.dataset.slot) > 0)) return;
+  e.preventDefault();
+  invBody.querySelectorAll('.drop-target').forEach((x) => x.classList.remove('drop-target'));
+  el.classList.add('drop-target');
+});
+invBody.addEventListener('drop', (e) => {
+  const el = e.target.closest('.slot[data-slot]');
+  e.preventDefault();
+  const from = invDragFrom;
+  invDragFrom = null;
+  if (!el || from === null) return;
+  const to = Number(el.dataset.slot);
+  if (to !== from && to > 0) invMove(from, to);
+});
+invBody.addEventListener('dragend', () => {
+  invDragFrom = null;
+  invBody.querySelectorAll('.drop-target').forEach((x) => x.classList.remove('drop-target'));
+});
+
+// ---------- Offenes Fenster (Kiste, Menü eines Plugins, Ofen ...) ----------
+// Wie im Spiel: oben der Inhalt, darunter das eigene Inventar. Mit der Maus wird direkt
+// links/rechts geklickt, am Handy wählt man erst das Item und dann den Klick.
+const WIN_LABEL = {
+  generic_9x1: 'Kiste', generic_9x2: 'Kiste', generic_9x3: 'Kiste', generic_9x4: 'Kiste', generic_9x5: 'Kiste', generic_9x6: 'Große Kiste',
+  generic_3x3: 'Werfer', crafter_3x3: 'Werkzeugmaschine', shulker_box: 'Shulker-Kiste', hopper: 'Trichter', crafting: 'Werkbank',
+  furnace: 'Ofen', blast_furnace: 'Schmelzofen', smoker: 'Räucherofen', anvil: 'Amboss', grindstone: 'Schleifstein',
+  merchant: 'Handel', cartography: 'Kartentisch', smithing: 'Schmiedetisch', stonecutter: 'Steinsäge', loom: 'Webstuhl',
+  enchantment: 'Zaubertisch', brewing_stand: 'Braustand', beacon: 'Leuchtfeuer', lectern: 'Lesepult',
+};
+// Was im Dashboard nicht geht (braucht eigene Knöpfe im Spiel)
+const WIN_LIMITS = {
+  anvil: 'Umbenennen', merchant: 'Handel auswählen', enchantment: 'Verzauberung auswählen', stonecutter: 'Rezept auswählen',
+  loom: 'Muster auswählen', beacon: 'Effekt auswählen', lectern: 'Umblättern',
+};
+const WIN_PROCESS = new Set(['anvil', 'grindstone', 'merchant', 'cartography', 'smithing', 'stonecutter', 'loom']);
+// Zeichen aus eigenen Schriften eines Ressourcenpakets (eigene Menü-Grafiken) - hier nicht darstellbar
+const PUA_RE = /[\uE000-\uF8FF\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]/gu;
+const PUA_ONE = /[\uE000-\uF8FF\u{F0000}-\u{FFFFD}\u{100000}-\u{10FFFD}]/u;
+const stripPua = (v) => String(v ?? '').replace(PUA_RE, '');
+let winSelected = null; // Platz, für den unten Links/Rechts/Abbrechen steht (Touch)
+let winHover = null; // Platz unter der Maus (nur Anzeige)
+let winShownId = null;
+
+function winType(w) { return String(w.type || '').replace(/^minecraft:/, ''); }
+function lineHtml(line) {
+  if (!line) return '';
+  const segs = Array.isArray(line.segs) ? line.segs.map((x) => ({ ...x, t: stripPua(x.t) })).filter((x) => x.t) : null;
+  return chatTextHtml({ text: stripPua(line.text), segs });
+}
+function winItemName(it) {
+  return it.custom ? stripPua(it.custom).trim() || it.label : it.label;
+}
+function winTooltip(it) {
+  if (!it) return '';
+  const lines = [`${winItemName(it)}${it.count > 1 ? ` (${it.count})` : ''}`];
+  if (it.custom) lines.push(`(${it.label})`);
+  for (const e of it.enchants || []) lines.push(e.label || e.name);
+  for (const l of it.lore || []) lines.push(stripPua(l.text));
+  return lines.join('\n');
+}
+function winSlotHtml(w, slot) {
+  const it = w.slots[slot] || null;
+  const cls = ['slot'];
+  if (winSelected === slot) cls.push('selected');
+  if (it && ((it.enchants && it.enchants.length) || it.glint)) cls.push('ench');
+  return `<div class="${cls.join(' ')}" data-wslot="${slot}" draggable="false" title="${escapeHtml(winTooltip(it))}">${slotInner(it)}</div>`;
+}
+function winRange(a, b) {
+  const out = [];
+  for (let i = a; i < b; i++) out.push(i);
+  return out;
+}
+function winContainerHtml(w, type, n) {
+  const cell = (i) => (i < n ? winSlotHtml(w, i) : '');
+  const grid = (idx, cols) => `<div class="win-grid" style="grid-template-columns:repeat(${cols},minmax(0,1fr));width:${Math.round((cols / 9) * 1000) / 10}%">${idx.map(cell).join('')}</div>`;
+  const arrow = '<span class="inv-arrow">→</span>';
+  if (type === 'crafting' && n >= 10) {
+    return `<div class="win-proc"><div class="win-grid fixed">${winRange(1, 10).map(cell).join('')}</div>${arrow}${cell(0)}</div>`;
+  }
+  if (type === 'crafter_3x3' && n >= 10) {
+    return `<div class="win-proc"><div class="win-grid fixed">${winRange(0, 9).map(cell).join('')}</div>${arrow}${cell(9)}</div>`;
+  }
+  if (/^(furnace|blast_furnace|smoker)$/.test(type) && n >= 3) {
+    return `<div class="win-proc"><div class="win-col">${cell(0)}<span class="win-fire">🔥</span>${cell(1)}</div>${arrow}${cell(2)}</div>`;
+  }
+  if (WIN_PROCESS.has(type) && n >= 2) {
+    return `<div class="win-proc">${winRange(0, n - 1).map(cell).join('<span class="inv-arrow">+</span>')}${arrow}${cell(n - 1)}</div>`;
+  }
+  if (type === 'hopper') return grid(winRange(0, n), 5);
+  if (type === 'generic_3x3' && n === 9) return `<div class="win-proc"><div class="win-grid fixed">${winRange(0, 9).map(cell).join('')}</div></div>`;
+  if (n >= 9 && n % 9 === 0) return grid(winRange(0, n), 9);
+  if (n > 0 && n <= 6) return `<div class="win-proc">${winRange(0, n).map(cell).join('')}</div>`;
+  return grid(winRange(0, n), 9);
+}
+
+function renderWindow(w) {
+  if (winShownId !== w.id) {
+    // anderes Fenster (z.B. nächste Seite im Menü)
+    winShownId = w.id;
+    winSelected = null;
+    winHover = null;
+  }
+  const type = winType(w);
+  const n = Math.max(0, Math.min(w.slots.length, Number(w.inventoryStart) || 0));
+  const titleText = String((w.title && w.title.text) || '');
+  const title = lineHtml(w.title);
+  document.getElementById('winTitle').innerHTML = stripPua(titleText).trim() ? title : escapeHtml(WIN_LABEL[type] || 'Fenster');
+  const notes = [];
+  if (PUA_ONE.test(titleText)) notes.push('Dieses Menü hat ein eigenes Aussehen vom Server – hier siehst du nur die Items.');
+  if (WIN_LIMITS[type]) notes.push(`Hier gehen nur Klicks auf die Plätze – ${WIN_LIMITS[type]} geht nur im Spiel.`);
+  const noteEl = document.getElementById('winNote');
+  noteEl.hidden = notes.length === 0;
+  noteEl.textContent = notes.join(' ');
+  const textRow = document.getElementById('winTextRow');
+  textRow.hidden = !/anvil/.test(type);
+  if (!textRow.hidden && !document.getElementById('winTextInput').dataset.initialized) {
+    document.getElementById('winTextInput').dataset.initialized = '1';
+  }
+  document.getElementById('winContainer').innerHTML = winContainerHtml(w, type, n);
+  // eigenes Inventar: 27 Plätze, dann die Schnellleiste
+  let main = '';
+  for (let i = n; i < n + 27 && i < w.slots.length; i++) main += winSlotHtml(w, i);
+  document.getElementById('winMain').innerHTML = main;
+  let hot = '';
+  for (let i = n + 27; i < n + 36 && i < w.slots.length; i++) hot += winSlotHtml(w, i);
+  document.getElementById('winHotbar').innerHTML = hot;
+  const c = w.cursor;
+  document.getElementById('winCursor').innerHTML = c
+    ? `<span class="slot">${slotInner(c)}</span><span class="c-text">Auf der Maus: <b>${escapeHtml(c.count)}× ${c.custom && c.customSegs ? lineHtml({ text: c.custom, segs: c.customSegs }) : escapeHtml(winItemName(c))}</b> – auf einen Platz klicken, um es abzulegen</span><button class="small ghost" onclick="winDropCursor()">Wegwerfen</button>`
+    : '';
+  renderWinDetail();
+}
+
+function renderWinDetail() {
+  const el = document.getElementById('winDetail');
+  const w = invData && invData.window;
+  const slot = winSelected !== null ? winSelected : winHover;
+  if (!w || slot === null || slot >= w.slots.length) { el.innerHTML = ''; return; }
+  const it = w.slots[slot] || null;
+  const withButtons = winSelected !== null;
+  if (!it && !withButtons) { el.innerHTML = ''; return; }
+  let html = '';
+  if (it) {
+    const name = it.custom ? (it.customSegs ? lineHtml({ text: it.custom, segs: it.customSegs }) : escapeHtml(winItemName(it))) : escapeHtml(it.label);
+    html += `<div class="d-name">${name}${it.custom ? ` <small>(${escapeHtml(it.label)})</small>` : ''}${it.count > 1 ? ` <small>· ${escapeHtml(it.count)} Stück</small>` : ''}</div>`;
+    if (it.enchants && it.enchants.length) html += `<div class="d-ench">${it.enchants.map((e) => `<span class="${/curse/.test(e.name) ? 'curse' : ''}">${escapeHtml(e.label || e.name)}</span>`).join('')}</div>`;
+    const lore = (it.lore || []).map((l) => lineHtml(l)).filter((x) => x.trim());
+    if (lore.length) html += `<div class="d-lore">${lore.map((x) => `<span>${x}</span>`).join('')}</div>`;
+  } else {
+    html += '<div class="d-name">Leerer Platz</div>';
+  }
+  if (withButtons) {
+    const cur = w.cursor;
+    let help;
+    if (cur && !it) help = 'Linksklick legt den ganzen Stapel ab, Rechtsklick nur eins.';
+    else if (cur) help = 'Linksklick: tauschen oder dazulegen · Rechtsklick: eins dazulegen.';
+    else help = 'Linksklick: nehmen bzw. im Menü auswählen · Rechtsklick: halben Stapel nehmen.';
+    html += `<div class="d-actions">
+      <button class="small" onclick="winClick(${Number(slot)}, 0)">Linksklick</button>
+      <button class="small" onclick="winClick(${Number(slot)}, 1)">Rechtsklick</button>
+      <button class="small ghost" onclick="winSelect(null)">Abbrechen</button>
+    </div><div class="d-help">${help}</div>`;
+  }
+  el.innerHTML = html;
+}
+
+function winSelect(slot) {
+  winSelected = slot;
+  if (invData && invData.window) renderWindow(invData.window);
+}
+
+async function winClick(slot, button) {
+  const w = invData && invData.window;
+  if (!w) return;
+  if (myRole !== 'owner' && myRole !== 'admin') {
+    showMessage('GUI-Klicks sind nur fuer Owner und Admins erlaubt.');
+    return;
+  }
+  const item = w.slots[slot];
+  const confirmed = await showConfirm(`Slot ${Number(slot)}${item ? ` (${item.count}× ${winItemName(item)})` : ' (leer)'} anklicken?`, {
+    title: 'GUI-Klick bestätigen',
+    okLabel: button === 1 ? 'Rechtsklick' : 'Linksklick',
+    danger: true
+  });
+  if (!confirmed) return;
+  winSelected = null;
+  winHover = null;
+  await invPost('/window-click', { windowId: w.id, slot, button });
+  // Der Server antwortet oft kurz danach (neue Menüseite, Fenster zu) -> nochmal nachsehen
+  setTimeout(() => loadInventory(true), 450);
+}
+async function winDropCursor() {
+  const c = invData && invData.window && invData.window.cursor;
+  if (!c) return;
+  const ok = await showConfirm(`${c.count} × ${winItemName(c)} wegwerfen?`, { title: 'Item wegwerfen', okLabel: 'Wegwerfen', danger: true });
+  if (ok) winClick(-999, 0);
+}
+async function winClose() {
+  winSelected = null;
+  winHover = null;
+  await invPost('/window-close', {});
+}
+async function submitWinText() {
+  if (myRole !== 'owner' && myRole !== 'admin') {
+    showMessage('GUI-Eingaben sind nur fuer Owner und Admins erlaubt.');
+    return;
+  }
+  const input = document.getElementById('winTextInput');
+  const text = input.value.trim();
+  if (!text) { showMessage('Bitte einen Namen oder Text eingeben.', true); return; }
+  const ok = await showConfirm(`„${text}“ in das GUI-Feld übernehmen?`, {
+    title: 'GUI-Eingabe bestätigen',
+    okLabel: 'Übernehmen',
+    danger: false
+  });
+  if (!ok) return;
+  await invPost('/window-text', { text });
+  setTimeout(() => loadInventory(true), 300);
+}
+document.getElementById('winTextBtn').addEventListener('click', submitWinText);
+document.getElementById('winTextInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitWinText();
+});
+document.getElementById('winCloseBtn').addEventListener('click', winClose);
+
+(() => {
+  const box = document.getElementById('invWindow');
+  const slotOf = (e) => {
+    const el = e.target.closest('.slot[data-wslot]');
+    return el && box.contains(el) ? Number(el.dataset.wslot) : null;
+  };
+  box.addEventListener('click', (e) => {
+    const slot = slotOf(e);
+    if (slot === null || !invData || !invData.window) return;
+    // Finger: nur "mit der Maus drübergehen" - unten Name, Verzauberung, Beschreibung und die Knöpfe
+    if (touchInput()) winSelect(winSelected === slot ? null : slot);
+    else winClick(slot, 0);
+  });
+  box.addEventListener('contextmenu', (e) => {
+    const slot = slotOf(e);
+    if (slot === null || !invData || !invData.window) return;
+    e.preventDefault();
+    if (touchInput()) winSelect(slot); // langes Drücken am Handy
+    else winClick(slot, 1);
+  });
+  box.addEventListener('mouseover', (e) => {
+    if (touchInput() || winSelected !== null) return;
+    const slot = slotOf(e);
+    if (slot !== null && slot !== winHover) { winHover = slot; renderWinDetail(); }
+  });
+  box.addEventListener('mouseleave', () => {
+    if (winHover === null) return;
+    winHover = null;
+    renderWinDetail();
+  });
+})();
+
+// Esc schließt das Fenster (wie im Spiel) - nicht beim Tippen und nicht, wenn ein Dialog offen ist
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented || !invData || !invData.window) return;
+  if (msgOverlay.classList.contains('open')) return;
+  const t = e.target;
+  if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+  if (!document.getElementById('invCard').getClientRects().length) return;
+  e.preventDefault();
+  winClose();
+});
+
+// ---------- Position in der Bewegung: Dimension, Welt, Koordinaten, Blickrichtung ----------
+const posBox = document.getElementById('posBox');
+const DIM_LABEL = { overworld: '🌍 Oberwelt', overworld_caves: '🌍 Oberwelt', the_nether: '🔥 Nether', the_end: '🌌 Ende' };
+const STANDARD_WORLD = { overworld: ['overworld', 'world'], overworld_caves: ['overworld', 'world'], the_nether: ['the_nether', 'world_nether'], the_end: ['the_end', 'world_the_end'] };
+const FACING = ['Süden (+Z)', 'Südosten', 'Osten (+X)', 'Nordosten', 'Norden (−Z)', 'Nordwesten', 'Westen (−X)', 'Südwesten'];
+function fmtCoord(v) { return Math.floor(v).toLocaleString('de-DE').replace('-', '−'); }
+function facingOf(yaw) {
+  // wie die Physik von mineflayer: vorwärts = (−sin(yaw), −cos(yaw)), 0 = Norden
+  const dx = -Math.sin(yaw);
+  const dz = -Math.cos(yaw);
+  const sector = Math.round(Math.atan2(dx, dz) / (Math.PI / 4));
+  return FACING[((sector % 8) + 8) % 8];
+}
+let posLast = null;
+function renderPosition(d) {
+  const p = d && d.position;
+  if (!p) { posBox.hidden = true; posBox.innerHTML = ''; posLast = null; return; }
+  const dim = d.dimension || {};
+  const type = dim.type || '';
+  const world = dim.world || '';
+  const label = DIM_LABEL[type] || `🗺️ ${type || world || 'Unbekannte Dimension'}`;
+  const standard = !world || (STANDARD_WORLD[type] || []).includes(world) || world === type;
+  const coords = `X ${fmtCoord(p.x)} · Y ${fmtCoord(p.y)} · Z ${fmtCoord(p.z)}`;
+  let alt = '';
+  if (standard && (type === 'overworld' || type === 'overworld_caves')) alt = `Im Nether wäre das X ${fmtCoord(p.x / 8)} · Z ${fmtCoord(p.z / 8)}`;
+  else if (standard && type === 'the_nether') alt = `In der Oberwelt wäre das X ${fmtCoord(p.x * 8)} · Z ${fmtCoord(p.z * 8)}`;
+  const html = `<span class="pos-dim">${escapeHtml(label)}</span>` +
+    (world && !standard ? `<span class="pos-world">Welt: ${escapeHtml(world)}</span>` : '') +
+    `<button type="button" class="pos-coords" title="Koordinaten kopieren" data-copy="${escapeHtml(`${Math.floor(p.x)} ${Math.floor(p.y)} ${Math.floor(p.z)}`)}">${escapeHtml(coords)}</button>` +
+    (typeof p.yaw === 'number' ? `<span class="pos-face">Blick: ${escapeHtml(facingOf(p.yaw))}</span>` : '') +
+    (alt ? `<span class="pos-alt">${escapeHtml(alt)}</span>` : '');
+  if (html !== posLast) {
+    posLast = html;
+    posBox.innerHTML = html;
+  }
+  posBox.hidden = false;
+}
+posBox.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.pos-coords');
+  if (!btn) return;
+  const text = btn.dataset.copy || '';
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = 'Kopiert ✓';
+  } catch (err) {
+    btn.textContent = text; // ohne Zwischenablage: wenigstens zum Abschreiben
+  }
+  posLast = null; // beim nächsten Abruf wieder die Koordinaten zeigen
+});
+
+async function loadInventory(force = false) {
+  clearTimeout(invTimer);
+  const key = invAccountSelect.value;
+  if (!key) {
+    invBody.hidden = true;
+    invStatus.textContent = 'Kein Java-Account vorhanden.';
+    vehicleHint.hidden = true;
+    renderPosition(null);
+    return;
+  }
+  let delay = invData && invData.window ? 250 : 1000;
+  if (document.visibilityState === 'visible' && (!invBusy || force)) {
+    try {
+      const res = await fetch('/api/inventory/' + encodeURIComponent(key));
+      const text = await res.text();
+      if (invAccountSelect.value !== key) return; // inzwischen anderer Account
+      if (!res.ok) {
+        let msg = 'Inventar nicht verfügbar';
+        try { msg = JSON.parse(text).error || msg; } catch (e) { /* egal */ }
+        invStatus.textContent = msg;
+        invBody.hidden = true;
+        invData = null;
+        invRaw = '';
+        vehicleHint.hidden = true;
+        renderPosition(null);
+        delay = 4000;
+      } else {
+        const parsed = JSON.parse(text);
+        renderPosition(parsed); // ändert sich beim Laufen ständig - das Inventar nur neu zeichnen, wenn es sich ändert
+        const { position, dimension, ...rest } = parsed;
+        const restRaw = JSON.stringify(rest);
+        if (restRaw !== invRaw) {
+          invRaw = restRaw;
+          invData = parsed;
+          if (invSelected !== null && (!invData.slots[invSelected] || invData.window || invData.cursor)) invSelected = null;
+          if (!invData.cursor) invCursorTarget = null;
+          if (!invData.window) winShownId = null;
+          invStatus.textContent = '';
+          invBody.hidden = false;
+          renderInventory();
+        }
+      }
+    } catch (e) {
+      delay = 4000;
+    }
+  }
+  invTimer = setTimeout(loadInventory, delay);
+}
+
+// Beide Auswahlfelder (Bewegung und Inventar) zeigen immer denselben Account
+function syncInvAccountSelect() {
+  const want = Array.from(controlAccountSelect.options).map((o) => `${o.value}|${o.textContent}`).join(',');
+  if (invAccountSelect.dataset.items !== want) {
+    invAccountSelect.innerHTML = controlAccountSelect.innerHTML;
+    invAccountSelect.dataset.items = want;
+  }
+  if (invAccountSelect.value !== controlAccountSelect.value) invAccountSelect.value = controlAccountSelect.value;
+  if (invAccountSelect.value !== invLoadedKey) accountChangedForInventory();
+}
+let invLoadedKey = null;
+function accountChangedForInventory() {
+  invLoadedKey = invAccountSelect.value;
+  renderPosition(null); // bis die Daten des neuen Accounts da sind
+  invSelected = null;
+  invRaw = '';
+  invData = null;
+  invRecipes = null;
+  invRecipesEl.innerHTML = '';
+  invRecipeFilter.hidden = true;
+  document.getElementById('invRecipesBtn').textContent = 'Rezepte anzeigen';
+  invStatus.textContent = 'Lade Inventar…';
+  invBody.hidden = true;
+  loadInventory(true);
+}
+controlAccountSelect.addEventListener('change', () => {
+  invAccountSelect.value = controlAccountSelect.value;
+  accountChangedForInventory();
+});
+invAccountSelect.addEventListener('change', () => {
+  controlAccountSelect.value = invAccountSelect.value;
+  accountChangedForInventory();
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadInventory(true); });
+
+// ---------- Craften ----------
+function renderRecipes() {
+  if (!invRecipes) return;
+  const term = invRecipeFilter.value.trim().toLowerCase();
+  const list = invRecipes.items.filter((r) => !term || r.label.toLowerCase().includes(term) || r.name.includes(term));
+  const note = invRecipes.table
+    ? '<div class="r-note">Werkbank in Reichweite – auch 3x3-Rezepte.</div>'
+    : '<div class="r-note">Keine Werkbank in Reichweite – nur Rezepte, die im Inventar (2x2) gehen.</div>';
+  invRecipesEl.innerHTML = note + (list.length
+    ? list.map((r) => `
+      <div class="recipe-row">
+        ${slotHtml({ name: r.name, label: r.label, count: r.perCraft, enchants: [] }, -1).replace('draggable="true"', 'draggable="false"')}
+        <span class="r-name" title="${escapeHtml(r.label)}">${escapeHtml(r.label)} <small>(${escapeHtml(r.perCraft)} pro Mal, bis ${escapeHtml(r.maxTimes)}×)</small></span>
+        <button class="small" onclick="invCraft(${Number(r.id)}, 1)">1×</button>
+        ${r.maxTimes > 1 ? `<button class="small ghost" onclick="invCraft(${Number(r.id)}, ${Number(r.maxTimes)})">${escapeHtml(r.maxTimes)}×</button>` : ''}
+      </div>`).join('')
+    : '<div class="r-note">Mit diesem Inventar lässt sich gerade nichts craften.</div>');
+}
+async function loadRecipes() {
+  const key = invAccountSelect.value;
+  if (!key) return;
+  invRecipesEl.innerHTML = '<div class="r-note">Suche Rezepte…</div>';
+  const res = await fetch('/api/inventory/' + encodeURIComponent(key) + '/recipes');
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { invRecipesEl.innerHTML = `<div class="r-note">${escapeHtml(data.error || 'Fehler')}</div>`; return; }
+  invRecipes = data;
+  invRecipeFilter.hidden = false;
+  document.getElementById('invRecipesBtn').textContent = 'Rezepte aktualisieren';
+  renderRecipes();
+}
+async function invCraft(item, times) {
+  const r = await invPost('/craft', { item, times });
+  if (r) loadRecipes();
+}
+document.getElementById('invRecipesBtn').addEventListener('click', loadRecipes);
+invRecipeFilter.addEventListener('input', renderRecipes);
+</script>
+</body>
+</html>
